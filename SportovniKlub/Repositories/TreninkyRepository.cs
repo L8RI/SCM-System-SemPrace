@@ -3,6 +3,8 @@ using SportovniKlub.Interfaces;
 using SportovniKlub.Models;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,66 +20,152 @@ namespace SportovniKlub.Repositories
             _uow = uow;
         }
 
-        public async Task<List<Trenink>> ShowTreninky()
+        public async Task<List<Trenink>> ShowTreninkyAsync()
         {
             var treninky = new List<Trenink>();
 
-            using var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
             command.CommandText = "SELECT * FROM TRENINKY";
 
-            using var reader = command.ExecuteReader();
+            using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
 
-            while (reader.Read())
+            while (await reader.ReadAsync().ConfigureAwait(false))
             {
-                int treninkID = reader.GetInt32(reader.GetOrdinal("TRENINK_ID"));
-                int trenerID = reader.GetInt32(reader.GetOrdinal("TRENER_ID"));
-                DateTime datum = reader.GetDateTime(reader.GetOrdinal("DATUM"));
-                int disciplinaId = reader.GetInt32(reader.GetOrdinal("SPORTOVNI_DISCIPLINA_ID"));
-                int typ = reader.GetInt32(reader.GetOrdinal("TYP_TRENINKU_ID"));
-
                 treninky.Add(new Trenink(
-                        treninkID,
-                        trenerID,
-                        datum,
-                        disciplinaId,
-                        typ
-                        )
-                );
+                    reader.GetInt32(reader.GetOrdinal("TRENINK_ID")),
+                    reader.GetInt32(reader.GetOrdinal("TRENER_ID")),
+                    reader.GetDateTime(reader.GetOrdinal("DATUM")),
+                    reader.GetInt32(reader.GetOrdinal("SPORTOVNI_DISCIPLINA_ID")),
+                    reader.GetInt32(reader.GetOrdinal("TYP_TRENINKU_ID"))
+                ));
             }
 
-            //return await treninky.ToListAsync();
-            return null;
+            return treninky;
         }
 
-        public void AddTrenink(Trenink trenink)
+        public async Task<List<Trenink>> ShowTreninkyAsync(int? id)
         {
-            using var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
+            var treninky = new List<Trenink>();
 
-            command.CommandText =
-                @"INSERT INTO TRENINKY (TRENER_ID, DATUM, SPORTOVNI_DISCIPLINA_ID, TYP_TRENINKU_ID)
-              VALUES (:trenerId, :datum, :disciplinaId, :typTreninkuId)";
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            //fix
+            command.CommandText = "SELECT * FROM TRENINKY WHERE TRENER_ID = :id";
 
-            command.Parameters.Add(new OracleParameter("trenerId", trenink.TrenerID));
-            command.Parameters.Add(new OracleParameter("datum", trenink.Datum));
-            command.Parameters.Add(new OracleParameter("disciplinaId", trenink.SportDisciplinaId));
-            command.Parameters.Add(new OracleParameter("typTreninkuId", trenink.TypTreninkuID));
+            command.Parameters.Add("id", id);
 
-            command.ExecuteNonQuery();
+            using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
+
+            while (await reader.ReadAsync().ConfigureAwait(false))
+            {
+                treninky.Add(new Trenink(
+                    reader.GetInt32(reader.GetOrdinal("TRENINK_ID")),
+                    reader.GetInt32(reader.GetOrdinal("TRENER_ID")),
+                    reader.GetDateTime(reader.GetOrdinal("DATUM")),
+                    reader.GetInt32(reader.GetOrdinal("SPORTOVNI_DISCIPLINA_ID")),
+                    reader.GetInt32(reader.GetOrdinal("TYP_TRENINKU_ID"))
+                ));
+            }
+
+            return treninky;
         }
 
-        public void DeleteTrenink(Trenink trenink)
+        public async Task<List<Trenink>> GetTreninkyForTrenerAsync(int trenerId)
         {
-            using var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
+            var treninky = new List<Trenink>();
 
-            command.CommandText =
-                @"DELETE FROM TRENINKY WHERE TRENINK_ID = :id";
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "GetTreninkyForTrener";
 
-            command.Parameters.Add(new OracleParameter("id", trenink.TreninkID));
+            command.Parameters.Add("p_trener_id", OracleDbType.Int32).Value = trenerId;
+            command.Parameters.Add("p_cursor", OracleDbType.RefCursor)
+                   .Direction = ParameterDirection.Output;
 
-            command.ExecuteNonQuery();
+            using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
+
+            while (await reader.ReadAsync().ConfigureAwait(false))
+            {
+                treninky.Add(new Trenink(
+                    reader.GetInt32(reader.GetOrdinal("TRENINK_ID")),
+                    reader.GetInt32(reader.GetOrdinal("TRENER_ID")),
+                    reader.GetDateTime(reader.GetOrdinal("DATUM")),
+                    reader.GetInt32(reader.GetOrdinal("SPORTOVNI_DISCIPLINA_ID")),
+                    reader.GetInt32(reader.GetOrdinal("TYP_TRENINKU_ID"))
+                ));
+            }
+
+            return treninky;
+        }
+
+        public async Task<List<Trenink>> GetTreninkyForClenKlubuAsync(int clenKlubuId)
+        {
+            var treninky = new List<Trenink>();
+
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "GetTreninkyForClen";
+
+            command.Parameters.Add("p_clen_id", OracleDbType.Int32).Value = clenKlubuId;
+            command.Parameters.Add("p_cursor", OracleDbType.RefCursor)
+                   .Direction = ParameterDirection.Output;
+
+            using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
+
+            while (await reader.ReadAsync().ConfigureAwait(false))
+            {
+                treninky.Add(new Trenink(
+                    reader.GetInt32(reader.GetOrdinal("TRENINK_ID")),
+                    reader.GetInt32(reader.GetOrdinal("TRENER_ID")),
+                    reader.GetDateTime(reader.GetOrdinal("DATUM")),
+                    reader.GetInt32(reader.GetOrdinal("SPORTOVNI_DISCIPLINA_ID")),
+                    reader.GetInt32(reader.GetOrdinal("TYP_TRENINKU_ID"))
+                ));
+            }
+
+            return treninky;
+        }
+
+        public async Task AddTrenink(Trenink trenink)
+        {
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "INSERT_TRENINK";
+
+            command.Parameters.Add("p_trener_id", trenink.TrenerID);
+            command.Parameters.Add("p_datum", trenink.Datum);
+            command.Parameters.Add("p_disciplina_id", trenink.SportDisciplinaId);
+            command.Parameters.Add("p_typ_treninku_id", trenink.TypTreninkuID);
+
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
+        }
+
+        public async Task UpdateTrenink(Trenink trenink)
+        {
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "UPDATE_TRENINK";
+
+            command.Parameters.Add("p_trenink_id", trenink.TreninkID);
+            command.Parameters.Add("p_trener_id", trenink.TrenerID);
+            command.Parameters.Add("p_datum", trenink.Datum);
+            command.Parameters.Add("p_disciplina_id", trenink.SportDisciplinaId);
+            command.Parameters.Add("p_typ_treninku_id", trenink.TypTreninkuID);
+
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
+        }
+
+        public async Task DeleteTrenink(int id)
+        {
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "DELETE_TRENINK";
+
+            command.Parameters.Add("p_trenink_id", id);
+
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
         }
     }
 }

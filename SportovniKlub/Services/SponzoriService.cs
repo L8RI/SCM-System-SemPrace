@@ -1,10 +1,10 @@
 ﻿using SportovniKlub.Interfaces;
-using SportovniKlub.Models;
+using SportovniKlub.Interfaces.Mappers;
+using SportovniKlub.Interfaces.Services;
+using SportovniKlub.ModelsDTO;
 using SportovniKlub.Repositories;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace SportovniKlub.Services
@@ -12,27 +12,54 @@ namespace SportovniKlub.Services
     public class SponzoriService : ISponzoriService
     {
         private readonly IUnitOfWork _uow;
-        private readonly SponzoriRepository _sponzoriRepository;
+        private readonly ISponzoriMapper _mapper;
+        private readonly SponzoriRepository _repo;
 
-        public SponzoriService(IUnitOfWork uow, SponzoriRepository sponzoriRepository)
+        public SponzoriService(
+            IUnitOfWork uow,
+            ISponzoriMapper mapper,
+            SponzoriRepository repo)
         {
             _uow = uow;
-            _sponzoriRepository = sponzoriRepository;
+            _mapper = mapper;
+            _repo = repo;
         }
 
-        public Sponzor GetById(int sponzorId)
+        public async Task<List<SponzorDTO>> GetAllSponzori()
         {
-            return _uow.Execute(() =>
+            return await _uow.ExecuteQuery(async () =>
             {
-                var sponzori = _sponzoriRepository.GetAllSponzori();
-
-                return _sponzoriRepository.GetById(sponzorId);
+                var data = await _repo.GetAllSponzori();
+                return data.Select(s => _mapper.ToDTO(s)).ToList();
             });
         }
 
-        public Sponzor GetByName(string name)
+        public async Task AddSponzor(SponzorDTO dto)
         {
-            throw new NotImplementedException();
+            var sponzor = _mapper.ToEntity(dto);
+
+            await _uow.Execute(async () =>
+            {
+                await _repo.AddSponzor(sponzor);
+            });
+        }
+
+        public async Task UpdateSponzor(SponzorDTO dto)
+        {
+            var sponzor = _mapper.ToEntity(dto);
+
+            await _uow.Execute(async () =>
+            {
+                await _repo.UpdateSponzor(sponzor);
+            });
+        }
+
+        public async Task DeleteSponzor(int id)
+        {
+            await _uow.Execute(async () =>
+            {
+                await _repo.DeleteSponzor(id);
+            });
         }
     }
 }

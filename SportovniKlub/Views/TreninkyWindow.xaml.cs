@@ -27,49 +27,5 @@ namespace SportovniKlub
         {
             InitializeComponent();
         }
-
-        private void AddTreninkButton_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                //Trenink trenink = new Trenink(1, 2, new DateTime(2025, 1, 17), 1, 2);
-                //viewModel.AddTreninkCommand.Execute(trenink);
-            }
-            catch (Exception ex)
-            {
-                Clipboard.SetText(ex.StackTrace);
-                MessageBox.Show(ex.StackTrace);
-            }
-        }
-
-        private void DeleteTreninkButton_Click(object sender, RoutedEventArgs e)
-        {
-            //try
-            //{
-            //    if (treninkyGrid.SelectedItem is not Trenink selectedTrenink)
-            //    {
-            //        MessageBox.Show("Vyberte trenink, který chcete smazat.");
-            //        return;
-            //    }
-
-            //    _viewModel.DeleteTreninkCommand.Execute(selectedTrenink);
-            //}
-            //catch (OracleException ex)
-            //{
-            //    Clipboard.SetText(ex.Message);
-            //    MessageBox.Show(ex.Message);
-            //}
-        }
-
-        private void SaveTreninkButton_Click(object sender, RoutedEventArgs e)
-        {
-            //ob.Commit();
-        }
-
-        private void CancelButton_Click(object sender, RoutedEventArgs e)
-        {
-            //ob.Rollback();
-            this.Close();
-        }
     }
 }

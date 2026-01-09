@@ -1,10 +1,7 @@
 ﻿using Oracle.ManagedDataAccess.Client;
 using SportovniKlub.Interfaces;
 using SportovniKlub.Models;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace SportovniKlub.Repositories
@@ -18,44 +15,60 @@ namespace SportovniKlub.Repositories
             _uow = uow;
         }
 
-        public TypTreninku GetById(int id)
+        public async Task<List<TypTreninku>> GetAll()
         {
-            var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
-            command.CommandText = "SELECT * FROM TYPY_TRENINKU WHERE TYP_TRENINKU_ID = :id";
+            var treninky = new List<TypTreninku>();
 
-            command.Parameters.Add(new OracleParameter("id", id));
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.CommandText = "SELECT TYP_TRENINKU_ID, NAZEV FROM TYPY_TRENINKU";
 
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
+            using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
+            while (await reader.ReadAsync())
             {
-                int typTreninkuId = reader.GetInt32(reader.GetOrdinal("TYP_TRENINKU_ID"));
-                string nazev = reader.GetString(reader.GetOrdinal("NAZEV"));
-
-                return new TypTreninku(typTreninkuId, nazev);
+                treninky.Add(new TypTreninku(
+                    reader.GetInt32(reader.GetOrdinal("TYP_TRENINKU_ID")),
+                    reader.GetString(reader.GetOrdinal("NAZEV"))
+                ));
             }
 
-            return null;
+            return treninky;
         }
 
-        public List<TypTreninku> GetAllTypyTreninku()
+        public async Task Add(TypTreninku typ)
         {
-            List<TypTreninku> treninky = new List<TypTreninku>();
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = System.Data.CommandType.StoredProcedure;
+            command.CommandText = "INSERT_TYP_TRENINKU";
 
-            var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
-            command.CommandText = "SELECT * FROM TYPY_TRENINKU";
+            command.Parameters.Add("p_nazev", typ.Nazev);
 
-            using (var reader = command.ExecuteReader())
-                while (reader.Read())
-                {
-                    int id = reader.GetInt32(reader.GetOrdinal("TYP_TRENINKU_ID"));
-                    string nazev = reader.GetString(reader.GetOrdinal("NAZEV"));
+            await command.ExecuteNonQueryAsync();
+        }
 
-                    treninky.Add(new TypTreninku(id, nazev));
-                }
+        public async Task Update(TypTreninku typ)
+        {
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = System.Data.CommandType.StoredProcedure;
+            command.CommandText = "UPDATE_TYP_TRENINKU";
 
-            return treninky;
+            command.Parameters.Add("p_id", typ.Id);
+            command.Parameters.Add("p_nazev", typ.Nazev);
+
+            await command.ExecuteNonQueryAsync();
+        }
+
+        public async Task Delete(int id)
+        {
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = System.Data.CommandType.StoredProcedure;
+            command.CommandText = "DELETE_TYP_TRENINKU";
+
+            command.Parameters.Add("p_id", id);
+
+            await command.ExecuteNonQueryAsync();
         }
     }
 }

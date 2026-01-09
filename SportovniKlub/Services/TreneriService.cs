@@ -1,9 +1,14 @@
 ﻿using SportovniKlub.Interfaces;
+using SportovniKlub.Interfaces.Mappers;
+using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
+using SportovniKlub.ModelsDTO;
 using SportovniKlub.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
+using System.Runtime.Intrinsics.X86;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -12,36 +17,66 @@ namespace SportovniKlub.Services
     internal class TreneriService : ITreneriService
     {
         private readonly IUnitOfWork _uow;
+        private readonly ITreneriMapper _treneriMapper;
         private readonly TreneriRepository _treneriRepository;
+        private readonly OsobyRepository _osobyRepository;
+        private readonly SportovniDisciplinyRepository _disciplinaRepo;
 
-        public TreneriService(IUnitOfWork uow, TreneriRepository treneriRepository)
+        public TreneriService(IUnitOfWork uow, ITreneriMapper treneriMapper, 
+            TreneriRepository treneriRepository, OsobyRepository osobyRepository, 
+            SportovniDisciplinyRepository sportovniDisciplina)
         {
             _uow = uow;
+            _treneriMapper = treneriMapper;
             _treneriRepository = treneriRepository;
+            _osobyRepository = osobyRepository;
+            _disciplinaRepo = sportovniDisciplina;
         }
 
-        public List<Trener> GetAllTreneri()
+        public async Task AddTrenera(TrenerDTO dto)
         {
-            return _uow.Execute(() =>
+            await _uow.Execute(async () =>
             {
-                var treneri = _treneriRepository.GetAllTreneri();
-                return treneri;
+                var trener = _treneriMapper.ToEntity(dto);
+                await _treneriRepository.AddTrener(trener);
             });
         }
 
-        public Trener GetById(int trenerId)
+        public async Task UpdateTrenera(TrenerDTO dto)
         {
-            return _uow.Execute(() =>
+            await _uow.Execute(async () =>
             {
-                var treneri = _treneriRepository.GetAllTreneri();
+                var osoba = _treneriMapper.ToOsoba(dto);
+                var trener = _treneriMapper.ToEntity(dto);
 
-                return _treneriRepository.GetById(trenerId);
+                await _osobyRepository.Update(osoba);
+                await _treneriRepository.UpdateTrener(trener);
             });
         }
 
-        public Trener GetByName(string name)
+        public async Task DeleteTrenera(int id)
         {
-            throw new NotImplementedException();
+            await _uow.Execute(async () =>
+            {
+                await _treneriRepository.DeleteTrener(id);
+            });
+        }
+
+        public async Task<List<TrenerDTO>> GetAllTreneri()
+        {
+            return await _uow.ExecuteQuery(async () =>
+            {
+                var treneri = await _treneriRepository.GetAllTreneri();
+                var discipliny = (await _disciplinaRepo.GetAllDisciplineAsync()).ToDictionary(d => d.SportovniDisciplinaId);
+
+                foreach (var t in treneri)
+                {
+                    if (discipliny.TryGetValue(t.Osoba.SportovniDisciplinaId, out var d))
+                        t.Osoba.SportovniDisciplina = d;
+                }
+
+                return treneri.Select(t => _treneriMapper.ToDTO(t)).ToList();
+            });
         }
     }
 }

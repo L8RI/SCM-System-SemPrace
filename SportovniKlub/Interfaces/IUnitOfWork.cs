@@ -14,7 +14,7 @@ namespace SportovniKlub.Interfaces
         void Commit();
         void Rollback();
 
-        TResult Execute<TResult>(Func<TResult> func);
-        void Execute(Action action);
+        Task<TResult> ExecuteQuery<TResult>(Func<Task<TResult>> func);
+        Task Execute(Func<Task> action);
     }
 }

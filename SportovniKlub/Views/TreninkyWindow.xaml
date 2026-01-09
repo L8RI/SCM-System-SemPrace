@@ -18,6 +18,7 @@
 
         <DataGrid x:Name="treninkyGrid"
                   ItemsSource="{Binding Treninky}"
+                  SelectedItem="{Binding VybranyTrenink, Mode=TwoWay}"
                   Grid.Row="0"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
@@ -29,12 +30,19 @@
                   Margin="0,0,0,10"
                   FontSize="14">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID Tréninku" Binding="{Binding TreninkID}" Width="*"/>
-                <DataGridTextColumn Header="ID Trenéra" Binding="{Binding TrenerID}" Width="*"/>
+                <DataGridTextColumn Header="Trenér" Binding="{Binding TrenerPrijmeni}" Width="*"/>
                 <DataGridTextColumn Header="Datum" Binding="{Binding Datum, StringFormat=d}" Width="*"/>
                 <DataGridTextColumn Header="Sportovní disciplína" Binding="{Binding Disciplina}" Width="*"/>
-                <DataGridTextColumn Header="Typ tréninku" Binding="{Binding TypTreninkuID}" Width="*"/>
+                <DataGridTextColumn Header="Typ tréninku" Binding="{Binding TypTreninkuNazev}" Width="*"/>
             </DataGrid.Columns>
+
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Všichni účastníci tréninku" Command="{Binding ShowClenoveProTreninkCommand}"></MenuItem>
+                    <MenuItem Header="Naplánujte trénink pro člena klubu" Command="{Binding ShowPriraditTreninkClenuKlubuCommand}"></MenuItem>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            
         </DataGrid>
 
         <StackPanel Grid.Row="1"
@@ -52,8 +60,7 @@
                     Background="#FF00C853"
                     BorderThickness="0"
                     Cursor="Hand"
-                    Margin="5,0"
-                    Click="AddTreninkButton_Click">
+                    Margin="5,0">
                 <Button.Effect>
                     <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
                 </Button.Effect>
@@ -85,6 +92,7 @@
 
             <Button x:Name="DeleteTreninkButton"
                     Content="🗑️  Delete"
+                    Command="{Binding DeleteTreninkCommand}"
                     Width="150" Height="48"
                     FontSize="14"
                     FontWeight="SemiBold"
@@ -92,8 +100,7 @@
                     BorderThickness="0"
                     Background="#FFE53935"
                     Cursor="Hand"
-                    Margin="5,0"
-                    Click="DeleteTreninkButton_Click">
+                    Margin="5,0">
                 <Button.Effect>
                     <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
                 </Button.Effect>
@@ -123,8 +130,9 @@
                 </Button.Style>
             </Button>
 
-            <Button x:Name="SaveTreninkButton"
-                    Content="💾  Save"
+            <Button x:Name="UpdateTreninkButton"
+                    Content="💾  Update"
+                    Command="{Binding ShowEditTreninkWindowCommand}"
                     Width="150" Height="48"
                     FontSize="14"
                     FontWeight="SemiBold"
@@ -132,8 +140,7 @@
                     Background="#FF1E88E5"
                     BorderThickness="0"
                     Cursor="Hand"
-                    Margin="5,0"
-                    Click="SaveTreninkButton_Click">
+                    Margin="5,0">
                 <Button.Effect>
                     <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
                 </Button.Effect>
@@ -164,6 +171,7 @@
             </Button>
 
             <Button x:Name="CancelButton"
+                    Command="{Binding CloseTreninkyWindowCommand}"
                     Content="✖️  Cancel"
                     Width="150" Height="48"
                     FontSize="14"
@@ -172,8 +180,7 @@
                     Background="#FFE0E0E0"
                     BorderThickness="0"
                     Cursor="Hand"
-                    Margin="5,0"
-                    Click="CancelButton_Click">
+                    Margin="5,0">
                 <Button.Effect>
                     <DropShadowEffect Color="Black" Opacity="0.15" BlurRadius="6"/>
                 </Button.Effect>

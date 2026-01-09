@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\App.xaml
-6-1719350279
+51-439766435
 
-62-953741295
-2021904954768
-Views\AddTreninkWindow.xaml;Views\AddTymWindow.xaml;Views\MainWindow.xaml;Views\OsobyWindow.xaml;Views\TreninkyWindow.xaml;Views\TymyWindow.xaml;
+202168861333
+2101978198375
+Views\AddClenaKlubuDoTymuWindow.xaml;Views\AddOrEditCenaWindow.xaml;Views\AddOrEditClenKlubuWindow.xaml;Views\AddOrEditOsobaWindow.xaml;Views\AddOrEditSoutezWindow.xaml;Views\AddOrEditSponzorWindow.xaml;Views\AddOrEditSportovniDisciplinaWindow.xaml;Views\AddOrEditTrenerWindow.xaml;Views\AddOrEditTreninkClenaKlubuWindow.xaml;Views\AddOrEditTreninkWindow.xaml;Views\AddOrEditTymyWindow.xaml;Views\AddOrEditTypTreninkuWindow.xaml;Views\AddOrEditUzivateleWindow.xaml;Views\AddOrEditVysledekSouteziWindow.xaml;Views\AddOrEditVysledekZapasuWindow.xaml;Views\AddOrEditZapasWindow.xaml;Views\AddTreninkProClenaKlubuWindow.xaml;Views\BinarniObsahWindow.xaml;Views\CenyWindow.xaml;Views\ClenoveKlubuWindow.xaml;Views\LoginWindow.xaml;Views\MainWindow.xaml;Views\OsobyWindow.xaml;Views\RegistrationWindow.xaml;Views\SoutezeWindow.xaml;Views\SponzoriWindow.xaml;Views\SportovniDisciplinyWindow.xaml;Views\TreneriWindow.xaml;Views\TreninkyClenaKlubuWindow.xaml;Views\TreninkyWindow.xaml;Views\TymyWindow.xaml;Views\TypyTreninkuWindow.xaml;Views\UzivateleWindow.xaml;Views\ViewsControls\BinarniObsahViews.xaml;Views\ViewsControls\CenyViews.xaml;Views\ViewsControls\ClenoveKlubuViews.xaml;Views\ViewsControls\OsobyViews.xaml;Views\ViewsControls\SoutezeViews.xaml;Views\ViewsControls\SponzoriViews.xaml;Views\ViewsControls\SportovniDisciplinyViews.xaml;Views\ViewsControls\TreneriViews.xaml;Views\ViewsControls\TreninkyViews.xaml;Views\ViewsControls\TymyViews.xaml;Views\ViewsControls\TypyTreninkuViews.xaml;Views\ViewsControls\UzivateleViews.xaml;Views\ViewsControls\VysledkySouteziViews.xaml;Views\ViewsControls\VysledkyZapasuViews.xaml;Views\ViewsControls\ZapasyViews.xaml;Views\VysledkySouteziWindow.xaml;Views\VysledkyZapasuWindow.xaml;Views\ZapasyWindow.xaml;
 
 False
 

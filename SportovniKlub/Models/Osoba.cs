@@ -11,6 +11,7 @@ namespace SportovniKlub.Models
         public string Mail { get; set; }
         public char TypOsoby { get; set; }
         public int SportovniDisciplinaId { get; set; }
+        public SportovniDisciplina SportovniDisciplina { get; set; }
 
         public Osoba(int osobaId, string jmeno, string prijmeni, DateTime datumNarozeni, string mail, char typOsoby, int sportovniDisciplinaId)
         {

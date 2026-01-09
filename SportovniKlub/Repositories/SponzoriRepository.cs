@@ -1,10 +1,8 @@
 ﻿using Oracle.ManagedDataAccess.Client;
 using SportovniKlub.Interfaces;
 using SportovniKlub.Models;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System.Data;
 using System.Threading.Tasks;
 
 namespace SportovniKlub.Repositories
@@ -13,49 +11,65 @@ namespace SportovniKlub.Repositories
     {
         private readonly IUnitOfWork _uow;
 
-        public SponzoriRepository(IUnitOfWork uow) 
-        { 
+        public SponzoriRepository(IUnitOfWork uow)
+        {
             _uow = uow;
         }
 
-        public Sponzor GetById(int id)
+        public async Task<List<Sponzor>> GetAllSponzori()
         {
-            var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
-            command.CommandText = "SELECT * FROM SPONZORI WHERE SPONZOR_ID = :id";
+            var sponzori = new List<Sponzor>();
 
-            command.Parameters.Add(new OracleParameter("id", id));
-
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
-            {
-                int sponzorId = reader.GetInt32(reader.GetOrdinal("SPONZOR_ID"));
-                string nazev = reader.GetString(reader.GetOrdinal("NAZEV"));
-
-                return new Sponzor(sponzorId, nazev);
-            }
-
-            return null;
-        }
-
-        public List<Sponzor> GetAllSponzori()
-        {
-            List<Sponzor> sponzori = new List<Sponzor>();
-
-            var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
             command.CommandText = "SELECT * FROM SPONZORI";
 
-            using (var reader = command.ExecuteReader())
-            while (reader.Read())
+            using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
+            while (await reader.ReadAsync().ConfigureAwait(false))
             {
-                int id = reader.GetInt32(reader.GetOrdinal("SPONZOR_ID"));
-                string nazev = reader.GetString(reader.GetOrdinal("NAZEV"));
-
-                sponzori.Add(new Sponzor(id, nazev));
+                sponzori.Add(new Sponzor(
+                    reader.GetInt32(reader.GetOrdinal("SPONZOR_ID")),
+                    reader.GetString(reader.GetOrdinal("NAZEV"))
+                ));
             }
 
             return sponzori;
+        }
+
+        public async Task AddSponzor(Sponzor sponzor)
+        {
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "INSERT_SPONZOR";
+
+            command.Parameters.Add("p_nazev", sponzor.Nazev);
+
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
+        }
+
+        public async Task UpdateSponzor(Sponzor sponzor)
+        {
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "UPDATE_SPONZOR";
+
+            command.Parameters.Add("p_sponzor_id", sponzor.SponzorId);
+            command.Parameters.Add("p_nazev", sponzor.Nazev);
+
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
+        }
+
+        public async Task DeleteSponzor(int sponzorId)
+        {
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "DELETE_SPONZOR";
+
+            command.Parameters.Add("p_sponzor_id", sponzorId);
+
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
         }
     }
 }

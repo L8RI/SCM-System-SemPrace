@@ -34,17 +34,6 @@ namespace SportovniKlub.Models
             TrenerId = trenerId;
         }
 
-        public Tym(int tymID, string nazevTymu, int pocetHracu, decimal plat, int pocetTrofeju, decimal vyseOdmen, SportovniDisciplina sportovniDisciplina, Sponzor? sponzor, Trener trener)
-        {
-            TymID = tymID;
-            NazevTymu = nazevTymu;
-            PocetHracu = pocetHracu;
-            Plat = plat;
-            PocetTrofeju = pocetTrofeju;
-            VyseOdmen = vyseOdmen;
-            SportovniDisciplina = sportovniDisciplina;
-            Sponzor = sponzor;
-            Trener = trener;
-        }
+        public Tym() { }
     }
 }

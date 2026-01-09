@@ -1,0 +1,206 @@
+﻿<UserControl x:Class="SportovniKlub.Views.ViewsControls.SoutezeViews"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:SportovniKlub.Views.ViewsControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DataGrid x:Name="soutezeGrid"
+              ItemsSource="{Binding Souteze}"
+              SelectedItem="{Binding VybranaSoutez, Mode=TwoWay}"
+              Grid.Row="0"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              CanUserAddRows="False"
+              AlternatingRowBackground="#FFF2F2F2"
+              RowBackground="White"
+              GridLinesVisibility="None"
+              BorderThickness="0"
+              Margin="0,0,0,10"
+              FontSize="14">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Název" Binding="{Binding Nazev}" Width="*" />
+                <DataGridTextColumn Header="Cena" Binding="{Binding CenaCastka}" Width="*" />
+                <DataGridTextColumn Header="Sportovní disciplína" Binding="{Binding SportovniDisciplinaNazev}" Width="*" />
+                <DataGridCheckBoxColumn
+            Header="Trofej"
+            Binding="{Binding TrofejFlag}"
+            IsReadOnly="True"
+            Width="*" />
+            </DataGrid.Columns>
+
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Zobrazit soutěžní zápasy" Command="{Binding ShowSoutezniZapasyWindowCommand}"></MenuItem>
+                    <MenuItem Header="Zobrazit soutěžní výsledky" Command="{Binding ShowVysledkyCommand}"></MenuItem>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
+
+        <StackPanel Grid.Row="1"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                Margin="0,10,0,10">
+
+            <Button x:Name="AddTymButton"
+                Command="{Binding ShowAddSoutezWindowCommand}"
+                Content="➕  Add"
+                Width="150" Height="48"
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="White"
+                Background="#FF00C853"
+                BorderThickness="0"
+                Cursor="Hand"
+                Margin="5,0">
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
+                </Button.Effect>
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="10,5">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Background" Value="#FF00C853"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF00E676"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF00A152"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button x:Name="DeleteTymButton"
+                Content="🗑️  Delete"
+                Command="{Binding DeleteSoutezCommand}"
+                Width="150" Height="48"
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="White"
+                BorderThickness="0"
+                Background="#FFE53935"
+                Cursor="Hand"
+                Margin="5,0">
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
+                </Button.Effect>
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="10,5">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Background" Value="#FFE53935"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFFF5252"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFD32F2F"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button x:Name="UpdateTymButton"
+                Content="💾  Update"
+                Command="{Binding ShowEditSoutezWindowCommand}"
+                Width="150" Height="48"
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="White"
+                Background="#FF1E88E5"
+                BorderThickness="0"
+                Cursor="Hand"
+                Margin="5,0">
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
+                </Button.Effect>
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="10,5">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Background" Value="#FF1E88E5"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF42A5F5"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF1565C0"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button x:Name="CancelButton"
+                Content="✖️  Close"
+                Command="{Binding CloseWindowCommand}"
+                Width="150" Height="48"
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="#333"
+                Background="#FFE0E0E0"
+                BorderThickness="0"
+                Cursor="Hand"
+                Margin="5,0">
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.15" BlurRadius="6"/>
+                </Button.Effect>
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="10,5">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Background" Value="#FFE0E0E0"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FFEEEEEE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FFBDBDBD"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

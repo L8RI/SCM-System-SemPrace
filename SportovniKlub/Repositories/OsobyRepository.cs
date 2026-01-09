@@ -1,8 +1,9 @@
 ﻿using Oracle.ManagedDataAccess.Client;
 using SportovniKlub.Interfaces;
 using SportovniKlub.Models;
-using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Threading.Tasks;
 
 namespace SportovniKlub.Repositories
 {
@@ -15,18 +16,15 @@ namespace SportovniKlub.Repositories
             _uow = uow;
         }
 
-        public List<Osoba> GetAll()
+        public async Task<List<Osoba>> GetAll()
         {
             var osoby = new List<Osoba>();
-
-            using var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
             command.CommandText = "SELECT * FROM OSOBY";
-
-            using var reader = command.ExecuteReader();
-            while (reader.Read())
+            using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
+            while (await reader.ReadAsync().ConfigureAwait(false))
             {
-                var osoba = new Osoba(
+                osoby.Add(new Osoba(
                     reader.GetInt32(reader.GetOrdinal("OSOBA_ID")),
                     reader.GetString(reader.GetOrdinal("JMENO")),
                     reader.GetString(reader.GetOrdinal("PRIJMENI")),
@@ -34,67 +32,56 @@ namespace SportovniKlub.Repositories
                     reader.GetString(reader.GetOrdinal("MAIL")),
                     reader.GetString(reader.GetOrdinal("TYPOSOBY"))[0],
                     reader.GetInt32(reader.GetOrdinal("SPORTOVNI_DISCIPLINA_ID"))
-                );
-
-                osoby.Add(osoba);
+                ));
             }
-
             return osoby;
         }
 
-        public void Add(Osoba osoba)
+        public async Task Add(Osoba osoba)
         {
-            using var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "INSERT_OSOBA";
 
-            command.CommandText = @"INSERT INTO OSOBY
-                (JMENO, PRIJMENI, DATUM_NAROZENI, MAIL, TYPOSOBY, SPORTOVNI_DISCIPLINA_ID)
-                VALUES (:jmeno, :prijmeni, :datumNarozeni, :mail, :typOsoby, :sportovniDisciplinaId)";
+            command.Parameters.Add("p_jmeno", osoba.Jmeno);
+            command.Parameters.Add("p_prijmeni", osoba.Prijmeni);
+            command.Parameters.Add("p_datum_narozeni", osoba.DatumNarozeni);
+            command.Parameters.Add("p_mail", osoba.Mail);
+            command.Parameters.Add("p_typosoby", osoba.TypOsoby);
+            command.Parameters.Add("p_sportovni_disciplina", osoba.SportovniDisciplinaId);
 
-            command.Parameters.Add(new OracleParameter("jmeno", osoba.Jmeno));
-            command.Parameters.Add(new OracleParameter("prijmeni", osoba.Prijmeni));
-            command.Parameters.Add(new OracleParameter("datumNarozeni", osoba.DatumNarozeni));
-            command.Parameters.Add(new OracleParameter("mail", osoba.Mail));
-            command.Parameters.Add(new OracleParameter("typOsoby", osoba.TypOsoby));
-            command.Parameters.Add(new OracleParameter("sportovniDisciplinaId", osoba.SportovniDisciplinaId));
-
-            command.ExecuteNonQuery();
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
         }
 
-        public void Update(Osoba osoba)
+        public async Task Update(Osoba osoba)
         {
-            using var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "UPDATE_OSOBA";
 
-            command.CommandText = @"UPDATE OSOBY SET
-                JMENO = :jmeno,
-                PRIJMENI = :prijmeni,
-                DATUM_NAROZENI = :datumNarozeni,
-                MAIL = :mail,
-                TYPOSOBY = :typOsoby,
-                SPORTOVNI_DISCIPLINA_ID = :sportovniDisciplinaId
-                WHERE OSOBA_ID = :osobaId";
+            command.Parameters.Add("p_osoba_id", osoba.OsobaId);
+            command.Parameters.Add("p_jmeno", osoba.Jmeno);
+            command.Parameters.Add("p_prijmeni", osoba.Prijmeni);
+            command.Parameters.Add("p_datum_narozeni", osoba.DatumNarozeni);
+            command.Parameters.Add("p_mail", osoba.Mail);
+            command.Parameters.Add("p_typosoby", osoba.TypOsoby);
+            command.Parameters.Add("p_sportovni_disciplina", osoba.SportovniDisciplinaId);
 
-            command.Parameters.Add(new OracleParameter("jmeno", osoba.Jmeno));
-            command.Parameters.Add(new OracleParameter("prijmeni", osoba.Prijmeni));
-            command.Parameters.Add(new OracleParameter("datumNarozeni", osoba.DatumNarozeni));
-            command.Parameters.Add(new OracleParameter("mail", osoba.Mail));
-            command.Parameters.Add(new OracleParameter("typOsoby", osoba.TypOsoby));
-            command.Parameters.Add(new OracleParameter("sportovniDisciplinaId", osoba.SportovniDisciplinaId));
-            command.Parameters.Add(new OracleParameter("osobaId", osoba.OsobaId));
-
-            command.ExecuteNonQuery();
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
         }
 
-        public void Delete(int osobaId)
+        public async Task Delete(int osobaId)
         {
-            using var command = _uow.Connection.CreateCommand();
-            command.Transaction = _uow.Transaction;
+            using var command = (OracleCommand)_uow.Connection.CreateCommand();
+            command.Transaction = (OracleTransaction)_uow.Transaction;
+            command.CommandType = CommandType.StoredProcedure;
+            command.CommandText = "DELETE_OSOBA";
 
-            command.CommandText = "DELETE FROM OSOBY WHERE OSOBA_ID = :osobaId";
-            command.Parameters.Add(new OracleParameter("osobaId", osobaId));
+            command.Parameters.Add("p_osoba_id", osobaId);
 
-            command.ExecuteNonQuery();
+            await command.ExecuteNonQueryAsync().ConfigureAwait(false);
         }
     }
 }

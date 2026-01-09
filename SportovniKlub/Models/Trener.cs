@@ -11,18 +11,17 @@ ZKUSENOST NOT NULL NUMBER(38)
 
 namespace SportovniKlub.Models
 {
-    public class Trener : Osoba
+    public class Trener
     {
         public int TrenerId { get; set; }
         public int Zkusenost { get; set; }
 
+        public Osoba Osoba { get; set; }
 
-
-        public Trener(int trenerId, string jmeno, string prijmeni, int zkusenost)
+        public Trener(Osoba osoba, int zkusenost)
         {
-            TrenerId = trenerId;
-            Jmeno = jmeno;
-            Prijmeni = prijmeni;
+            Osoba = osoba;
+            TrenerId = osoba.OsobaId;
             Zkusenost = zkusenost;
         }
     }

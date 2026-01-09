@@ -1,44 +1,83 @@
-﻿using SportovniKlub.Interfaces;
-using SportovniKlub.Models;
+﻿using CommunityToolkit.Mvvm.Input;
+using SportovniKlub.Interfaces.Services;
 using SportovniKlub.ModelsDTO;
-using SportovniKlub.Services;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Threading.Tasks;
 
 namespace SportovniKlub.ViewModels
 {
     public class OsobyViewModel : INotifyPropertyChanged
     {
+        #region Properties
         public ObservableCollection<OsobaDTO> Osoby { get; set; }
-        public IOsobyService OsobyService { get; set; }
+        private IOsobyService _osobyService { get; set; }
+        private INavigationService _navigationService { get; set; }
+        public IAsyncRelayCommand DeleteOsobaCommand { get; set; }
+        public IAsyncRelayCommand ShowAddOsobaWindowCommand { get; set; }
+        public IAsyncRelayCommand ShowEditOsobaWindowCommand { get; set; }
+        public RelayCommand CloseWindowCommand { get; }
+        public OsobaDTO VybranaOsoba { get; set; }
+        #endregion
 
-        public RelayCommand AddCommand { get; set; }
-        public RelayCommand UpdateCommand { get; set; }
-        public RelayCommand DeleteCommand { get; set; }
-
-        public OsobyViewModel(IOsobyService service)
+        public OsobyViewModel(IOsobyService osobyService, INavigationService navigationService)
         {
-            OsobyService = service;
+            _osobyService = osobyService;
+            _navigationService = navigationService;
+
             Osoby = new ObservableCollection<OsobaDTO>();
 
-            AddCommand = new RelayCommand(o => OsobyService.Add((Osoba)o));
-            UpdateCommand = new RelayCommand(o => OsobyService.Update((Osoba)o));
-            DeleteCommand = new RelayCommand(o =>
+            DeleteOsobaCommand = new AsyncRelayCommand(DeleteOsoba);
+
+            ShowAddOsobaWindowCommand = new AsyncRelayCommand(async () =>
             {
-                if (o is OsobaDTO dto) OsobyService.Delete(dto.OsobaId);
+                await _navigationService.ShowAddOsobaWindow(async () =>
+                {
+                    await LoadOsobyAsync();
+                });
             });
 
-            LoadData();
+            ShowEditOsobaWindowCommand = new AsyncRelayCommand(async () =>
+            {
+                if (VybranaOsoba != null)
+                {
+                    await _navigationService.ShowEditOsobaWindow(VybranaOsoba, async () =>
+                    {
+                        await LoadOsobyAsync();
+                    });
+                }
+            });
+
+            CloseWindowCommand = new RelayCommand(_ =>
+            {
+                CloseWindow();
+            });
         }
 
-        private void LoadData()
+        public async Task LoadOsobyAsync()
         {
-            var rows = OsobyService.GetAllOsoby();
+            var data = await _osobyService.GetAllOsoby();
             Osoby.Clear();
-            foreach (var o in rows)
+            foreach (var osoba in data)
             {
-                Osoby.Add(o);
+                Osoby.Add(osoba);
             }
+        }
+
+        public async Task DeleteOsoba()
+        {
+            if (VybranaOsoba != null)
+            {
+                int id = VybranaOsoba.OsobaId;
+                Osoby.Remove(VybranaOsoba);
+                await _osobyService.Delete(id);
+            }
+        }
+
+        public void CloseWindow()
+        {
+            _navigationService.CloseCurrentWindow();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

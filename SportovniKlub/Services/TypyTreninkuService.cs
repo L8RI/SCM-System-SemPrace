@@ -1,10 +1,8 @@
 ﻿using SportovniKlub.Interfaces;
+using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
 using SportovniKlub.Repositories;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace SportovniKlub.Services
@@ -20,23 +18,27 @@ namespace SportovniKlub.Services
             _repository = repository;
         }
 
-        public List<TypTreninku> GetAllTypyTreninku()
+        public async Task<List<TypTreninku>> GetAllTypyTreninku()
         {
-            return _uow.Execute(() =>
+            return await _uow.ExecuteQuery(async () =>
             {
-                var typyTreninku = _repository.GetAllTypyTreninku();
-                return typyTreninku;
+                return await _repository.GetAll();
             });
         }
 
-        public TypTreninku GetById(int typTreninkuId)
+        public async Task AddTyp(TypTreninku typ)
         {
-            throw new NotImplementedException();
+            await _uow.Execute(async () => await _repository.Add(typ));
         }
 
-        public TypTreninku GetByName(string name)
+        public async Task UpdateTyp(TypTreninku typ)
         {
-            throw new NotImplementedException();
+            await _uow.Execute(async () => await _repository.Update(typ));
+        }
+
+        public async Task DeleteTyp(int id)
+        {
+            await _uow.Execute(async () => await _repository.Delete(id));
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using SportovniKlub.Interfaces;
+﻿using CommunityToolkit.Mvvm.Input;
+using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
 using SportovniKlub.ModelsDTO;
 using SportovniKlub.Services;
@@ -6,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,69 +15,115 @@ using System.Windows;
 
 namespace SportovniKlub.ViewModels
 {
-    public class TreninkyViewModel
+    public class TreninkyViewModel : INotifyPropertyChanged
     {
+        #region Properties
+
         public ObservableCollection<TreninkDTO> Treninky { get; set; }
 
         private readonly ITreninkyService _treninkyService;
 
         private readonly IMessageService _messageService;
+        private readonly INavigationService _navigationService;
+        private readonly ISessionService _sessionService;
 
-        public INavigationService NavigationService;
-        //public ObservableCollection<SportovniDisciplina> SportovniDiscipliny { get; set; }
-        //public SportovniDisciplina VybranaDisciplina { get; set; }
-        //public ObservableCollection<Trener> Treneri { get; set; }
-        //public Trener VybranyTrener { get; set; }
-        //public ObservableCollection<TypTreninku> TypyTreninku { get; set; }
-        //public TypTreninku VybranyTypTreninku { get; set; }
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        //public RelayCommand AddTreninkCommand { get; set; }
-        //public RelayCommand DeleteTreninkCommand { get; set; }
-        public RelayCommand ShowAddTreninkWindowCommand { get; }
+        public RelayCommand CloseTreninkyWindowCommand { get; }
+        public IAsyncRelayCommand ShowAddTreninkWindowCommand { get; }
+        public IAsyncRelayCommand ShowEditTreninkWindowCommand { get; }
+        public IAsyncRelayCommand ShowClenoveProTreninkCommand { get; }
+        public IAsyncRelayCommand ShowNaplanovatTreninkClenuKlubuCommand { get; }
+        public IAsyncRelayCommand DeleteTreninkCommand { get; }
+        public TreninkDTO VybranyTrenink { get; set; }
 
-        public TreninkyViewModel(ITreninkyService treninkyService, INavigationService navigationService, IMessageService messageService)
+        #endregion
+
+        public TreninkyViewModel(ITreninkyService treninkyService, IMessageService messageService, 
+            INavigationService navigationService, ISessionService sessionService)
         {
+            _navigationService = navigationService;
             _treninkyService = treninkyService;
-            NavigationService = navigationService;
             _messageService = messageService;
+            _sessionService = sessionService;
             Treninky = new ObservableCollection<TreninkDTO>();
-            //SportovniDiscipliny = new ObservableCollection<SportovniDisciplina>(sportovniDisciplinaService.GetAllDiscipliny());
-            //Treneri = new ObservableCollection<Trener>(treneriService.GetAllTreneri());
-            //TypyTreninku = new ObservableCollection<TypTreninku>(typyTreninkuService.GetAllTypyTreninku());
 
-            //AddTreninkCommand = new RelayCommand(trenink =>
-            //{
-            //    TreninkyService.AddTrenink((Trenink)trenink);
-            //    LoadData();
-            //});
-
-            //DeleteTreninkCommand = new RelayCommand(trenink =>
-            //{
-            //    TreninkyService.DeleteTrenink((Trenink)trenink);
-            //    LoadData();
-            //});
-
-            ShowAddTreninkWindowCommand = new RelayCommand(trenink =>
+            CloseTreninkyWindowCommand = new RelayCommand(_ =>
             {
-                NavigationService.ShowAddTreninkWindow();
+                CloseWindow();
             });
 
-            //LoadData();
+            DeleteTreninkCommand = new AsyncRelayCommand(DeleteTrenink);
+
+            ShowAddTreninkWindowCommand = new AsyncRelayCommand(async () =>
+            {
+                if (_sessionService.CurrentUser.Role == Role.CLEN_KLUBU)
+                {
+                    _messageService.ShowMessage("Nemáte přístup");
+                    return;
+                }
+                await _navigationService.ShowAddTreninkWindow(async () =>
+                {
+                    await InitializeAsync();
+                });
+            });
+
+            ShowEditTreninkWindowCommand = new AsyncRelayCommand(async () =>
+            {
+                if (_sessionService.CurrentUser.Role == Role.CLEN_KLUBU) 
+                {
+                    _messageService.ShowMessage("Nemáte přístup");
+                    return; 
+                }
+                if (VybranyTrenink == null) { return; }
+                await _navigationService.ShowEditTreninkWindow(VybranyTrenink, async () =>
+                {
+                    await InitializeAsync();
+                });
+            });
+
+            ShowClenoveProTreninkCommand = new AsyncRelayCommand(async () =>
+            {
+                if (VybranyTrenink == null) { Debug.WriteLine("[TreninkyViewModel] Vybrany trenink je null");  return; }
+                await _navigationService.ShowClenoveKlubuForTreninkWindow(VybranyTrenink.TreninkID);
+            });
+
+            ShowNaplanovatTreninkClenuKlubuCommand = new AsyncRelayCommand(async () =>
+            {
+                if (_sessionService.CurrentUser.Role is not (Role.TRENER or Role.ADMIN))
+                {
+                    _messageService.ShowMessage("Nemáte přístup");
+                    return;
+                }
+                await _navigationService.ShowAddTreninkProClenaKlubuWindow(VybranyTrenink.TreninkID);
+            });
         }
 
         public async Task InitializeAsync()
         {
-            //var data = await _treninkyService.GEtA
+            var data = await _treninkyService.GetAllTreninkyAsync();
+            Treninky.Clear();
+            foreach (var t in data)
+            {
+                Treninky.Add(t);
+            }
         }
 
-        //private void LoadData()
-        //{
-        //    Treninky.Clear();
-        //    var rows = TreninkyService.GetAllTreninky();
-        //    foreach (var row in rows)
-        //    {
-        //        Treninky.Add(row);
-        //    }
-        //}
+        private async Task DeleteTrenink()
+        {
+            if (_sessionService.CurrentUser.Role == Role.CLEN_KLUBU)
+            {
+                _messageService.ShowMessage("Nemáte přístup");
+                return;
+            }
+            if (VybranyTrenink == null) return;
+            await _treninkyService.DeleteTrenink(VybranyTrenink.TreninkID);
+            Treninky.Remove(VybranyTrenink);
+        }
+
+        private void CloseWindow()
+        {
+            _navigationService.CloseCurrentWindow();
+        }
     }
 }

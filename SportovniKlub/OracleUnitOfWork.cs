@@ -1,8 +1,10 @@
 ﻿using Oracle.ManagedDataAccess.Client;
 using SportovniKlub.Interfaces;
+using SportovniKlub.Interfaces.Services;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,18 +14,34 @@ namespace SportovniKlub
     internal class OracleUnitOfWork : IUnitOfWork
     {
         private string _connectionString;
+        private readonly ISessionService _sessionService;
 
-        public IDbConnection Connection { get; }
+        public OracleConnection Connection { get; private set; }
+        IDbConnection IUnitOfWork.Connection => Connection;
 
-        public IDbTransaction Transaction { get; private set;  }
+        public OracleTransaction Transaction { get; private set;  }
+        IDbTransaction IUnitOfWork.Transaction => Transaction;
 
-        public OracleUnitOfWork(string connectionString)
+        private static int _openCount = 0;
+
+        public OracleUnitOfWork(string connectionString, ISessionService sessionService)
         {
             _connectionString = connectionString;
-            
-            Connection = new OracleConnection(connectionString);
-            Connection.Open();
-            //Transaction = Connection.BeginTransaction();
+            _sessionService = sessionService;
+       }
+
+        public async Task InitializeAsync()
+        {
+            Connection = new OracleConnection(_connectionString);
+
+            Debug.WriteLine($"[UOW] Opening connection...");
+
+            await Connection.OpenAsync().ConfigureAwait(false);
+
+            SetClientIdentifier();
+
+            _openCount++;
+            Debug.WriteLine($"[UOW] Connection opened. Total open: {_openCount}");
         }
 
         public void BeginTransaction()
@@ -52,32 +70,39 @@ namespace SportovniKlub
             Transaction = null;
         }
 
-        public TResult Execute<TResult>(Func<TResult> func)
+        public async Task<TResult> ExecuteQuery<TResult>(Func<Task<TResult>> func)
         {
+            await InitializeAsync();
+            try
+            {
+                return await func().ConfigureAwait(false);
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                Dispose();
+            }
+        }
+
+        public async Task Execute(Func<Task> action)
+        {
+            await InitializeAsync();
             BeginTransaction();
             try
             {
-                var result = func();
+                await action();
                 Commit();
-                return result;
             } catch
             {
                 Rollback();
                 throw;
             }
-        }
-
-        public void Execute(Action action)
-        {
-            BeginTransaction();
-            try
+            finally
             {
-                action();
-                Commit();
-            } catch
-            {
-                Rollback();
-                throw;
+                Dispose();
             }
         }
 
@@ -85,7 +110,26 @@ namespace SportovniKlub
         {
             Transaction?.Dispose();
             Transaction = null;
-            Connection?.Dispose();
+            if (Connection != null)
+            {
+                Connection?.Dispose();
+                Connection = null;
+                _openCount--;
+            }
+            Debug.WriteLine($"[UOW] Connection closed. Total open: {_openCount}");
+        }
+
+        private void SetClientIdentifier()
+        {
+            if (_sessionService.CurrentUser == null)
+                return;
+
+            using var cmd = Connection.CreateCommand();
+            cmd.CommandText = "BEGIN DBMS_SESSION.SET_IDENTIFIER(:user); END;";
+            cmd.Parameters.Add("user", _sessionService.CurrentUser.PrihlasovaciJmeno);
+            cmd.ExecuteNonQuery();
+
+            Debug.WriteLine($"[UOW] CLIENT_IDENTIFIER set to {_sessionService.CurrentUser.PrihlasovaciJmeno}");
         }
     }
 }

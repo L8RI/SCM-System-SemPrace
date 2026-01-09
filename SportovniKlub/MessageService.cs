@@ -1,4 +1,4 @@
-﻿using SportovniKlub.Interfaces;
+﻿using SportovniKlub.Interfaces.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +13,18 @@ namespace SportovniKlub
         public void ShowMessage(string message)
         {
             MessageBox.Show(message);
+            Clipboard.SetText(message);
         }
+
+        public bool ShowConfirmation(string message, string title)
+        {
+            return MessageBox.Show(
+                message,
+                title,
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question
+            ) == MessageBoxResult.Yes;
+        }
+
     }
 }

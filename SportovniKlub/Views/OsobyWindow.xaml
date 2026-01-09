@@ -17,6 +17,7 @@
 
         <DataGrid x:Name="osobyGrid"
                   ItemsSource="{Binding Osoby}"
+                  SelectedItem="{Binding VybranaOsoba}"
                   Grid.Row="0"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
@@ -28,7 +29,6 @@
                   Margin="0,0,0,10"
                   FontSize="14">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding OsobaId}" Width="*" />
                 <DataGridTextColumn Header="Jméno" Binding="{Binding Jmeno}" Width="*" />
                 <DataGridTextColumn Header="Příjmení" Binding="{Binding Prijmeni}" Width="*" />
                 <DataGridTextColumn Header="Datum narození" Binding="{Binding DatumNarozeni}" Width="*" />
@@ -44,6 +44,7 @@
                     Margin="0,10,0,10">
 
             <Button x:Name="AddButton"
+                    Command="{Binding ShowAddOsobaWindowCommand}"
                     Content="➕  Add"
                     Width="150" Height="48"
                     FontSize="14"
@@ -52,8 +53,7 @@
                     Background="#FF00C853"
                     BorderThickness="0"
                     Cursor="Hand"
-                    Margin="5,0"
-                    Click="AddButton_Click">
+                    Margin="5,0">
                 <Button.Effect>
                     <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
                 </Button.Effect>
@@ -82,6 +82,7 @@
             </Button>
 
             <Button x:Name="DeleteButton"
+                    Command="{Binding DeleteOsobaCommand}"
                     Content="🗑️  Delete"
                     Width="150" Height="48"
                     FontSize="14"
@@ -90,8 +91,7 @@
                     BorderThickness="0"
                     Background="#FFE53935"
                     Cursor="Hand"
-                    Margin="5,0"
-                    Click="DeleteButton_Click">
+                    Margin="5,0">
                 <Button.Effect>
                     <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
                 </Button.Effect>
@@ -119,8 +119,9 @@
                 </Button.Style>
             </Button>
 
-            <Button x:Name="SaveButton"
-                    Content="💾  Save"
+            <Button x:Name="UpdateBtn"
+                    Content="💾  Update"
+                    Command="{Binding ShowEditOsobaWindowCommand}"
                     Width="150" Height="48"
                     FontSize="14"
                     FontWeight="SemiBold"
@@ -128,8 +129,7 @@
                     Background="#FF1E88E5"
                     BorderThickness="0"
                     Cursor="Hand"
-                    Margin="5,0"
-                    Click="SaveButton_Click">
+                    Margin="5,0">
                 <Button.Effect>
                     <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
                 </Button.Effect>
@@ -158,6 +158,7 @@
             </Button>
 
             <Button x:Name="CancelButton"
+                    Command="{Binding CloseWindowCommand}"
                     Content="✖️  Cancel"
                     Width="150" Height="48"
                     FontSize="14"
@@ -166,8 +167,7 @@
                     Background="#FFE0E0E0"
                     BorderThickness="0"
                     Cursor="Hand"
-                    Margin="5,0"
-                    Click="CancelButton_Click">
+                    Margin="5,0">
                 <Button.Effect>
                     <DropShadowEffect Color="Black" Opacity="0.15" BlurRadius="6"/>
                 </Button.Effect>

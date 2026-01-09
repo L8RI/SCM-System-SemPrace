@@ -9,23 +9,26 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Images\33308.png" />
     <None Remove="Images\ball.png" />
     <None Remove="Images\single-person.png" />
+    <None Remove="Images\trophy.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
     <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Images\33308.png">
+    <Resource Include="Images\multiple-persons.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\ball.png" />
     <Resource Include="Images\shoe-icon.png" />
     <Resource Include="Images\single-person.png" />
+    <Resource Include="Images\trophy.png" />
   </ItemGroup>
 
 </Project>

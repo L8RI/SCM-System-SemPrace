@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SportovniKlub")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+71a5a8cd7d35c11997edb743e37d7458fd6532eb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc0875b7540974047030effefaf299eabcd891fd")]
 [assembly: System.Reflection.AssemblyProductAttribute("SportovniKlub")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SportovniKlub")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

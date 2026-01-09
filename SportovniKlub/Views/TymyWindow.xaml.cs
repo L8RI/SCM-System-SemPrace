@@ -23,10 +23,9 @@ namespace SportovniKlub
     /// </summary>
     public partial class TymyWindow : Window
     {
-        public TymyWindow(TymyViewModel viewModel)
+        public TymyWindow()
         {
             InitializeComponent();
-            DataContext = viewModel;
         }
 
         private void AddTymButton_Click(object sender, RoutedEventArgs e)
