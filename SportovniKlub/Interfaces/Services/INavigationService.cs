@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
 using SportovniKlub.Enums;
 using SportovniKlub.Models;
@@ -112,5 +112,14 @@ namespace SportovniKlub.Interfaces.Services
         Task<UserControl> ShowUzivateleWindow();
         Task ShowAddUzivateleWindow(Func<Task> onClosed);
         Task ShowEditUzivateleWindow(Uzivatel uzivatel, Func<Task> onClosed);
+
+        //Zebrek:
+        Task<UserControl> ShowZebrekWindow();
+
+        //Katalog DB:
+        Task<UserControl> ShowKatalogDbWindow();
+
+        //Error Log:
+        Task<UserControl> ShowErrorLogWindow();
     }
 }

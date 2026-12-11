@@ -1,0 +1,41 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Registrace";
+}
+
+<div class="auth-card">
+    <h1>Registrace</h1>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert-error">@Model.ErrorMessage</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert-success">@Model.SuccessMessage</div>
+    }
+
+    <form asp-action="Register" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label asp-for="Login">Přihlašovací jméno</label>
+            <input asp-for="Login" class="form-control" autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Heslo">Heslo</label>
+            <input asp-for="Heslo" type="password" class="form-control" autocomplete="new-password" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PotvrzeniHesla">Potvrzení hesla</label>
+            <input asp-for="PotvrzeniHesla" type="password" class="form-control" autocomplete="new-password" />
+        </div>
+
+        <button type="submit" class="btn-primary">Registrovat</button>
+    </form>
+
+    <a class="auth-link" asp-action="Login">Zpět na přihlášení</a>
+</div>

@@ -3,28 +3,52 @@
   "WorkspaceRootPath": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\viewmodels\\vysledkysouteziviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\viewmodels\\vysledkysouteziviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3A5687C1-0F2D-4E5B-86C0-13C71377C0F8}|SportovniKlub.Web\\SportovniKlub.Web.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub.web\\infrastructure\\databaseconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A5687C1-0F2D-4E5B-86C0-13C71377C0F8}|SportovniKlub.Web\\SportovniKlub.Web.csproj|solutionrelative:sportovniklub.web\\infrastructure\\databaseconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\viewmodels\\addviewmodel\\addoreditvysledeksouteziviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\viewmodels\\addviewmodel\\addoreditvysledeksouteziviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\messageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\messageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\views\\vysledkysouteziwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\views\\vysledkysouteziwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{3A5687C1-0F2D-4E5B-86C0-13C71377C0F8}|SportovniKlub.Web\\SportovniKlub.Web.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub.web\\controllers\\clubcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A5687C1-0F2D-4E5B-86C0-13C71377C0F8}|SportovniKlub.Web\\SportovniKlub.Web.csproj|solutionrelative:sportovniklub.web\\controllers\\clubcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\viewmodels\\vysledkyzapasuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\viewmodels\\vysledkyzapasuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\viewmodels\\clenoveklubuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\viewmodels\\clenoveklubuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\interfaces\\services\\inavigationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\interfaces\\services\\inavigationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\repositories\\cenyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\repositories\\cenyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\navigationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\navigationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3A5687C1-0F2D-4E5B-86C0-13C71377C0F8}|SportovniKlub.Web\\SportovniKlub.Web.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub.web\\sportovniklub.web.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{3A5687C1-0F2D-4E5B-86C0-13C71377C0F8}|SportovniKlub.Web\\SportovniKlub.Web.csproj|solutionrelative:sportovniklub.web\\sportovniklub.web.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\oracledatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\oracledatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\repositories\\sportovnidisciplinyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\repositories\\sportovnidisciplinyrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\oracleunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\oracleunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\repositories\\clenovekluburepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\repositories\\clenovekluburepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|c:\\users\\lori8\\source\\repos\\sportovniklub\\sportovniklub\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E76F8C9A-41C7-49EC-ABD8-22A5E04768C1}|SportovniKlub\\SportovniKlub.csproj|solutionrelative:sportovniklub\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,8 +58,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 12,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ClenoveKlubuViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\ViewModels\\ClenoveKlubuViewModel.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\ViewModels\\ClenoveKlubuViewModel.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\ViewModels\\ClenoveKlubuViewModel.cs",
+              "RelativeToolTip": "SportovniKlub\\ViewModels\\ClenoveKlubuViewModel.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAQwEkAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T21:04:27.031Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:134:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
@@ -74,79 +111,145 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "VysledkySouteziViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\ViewModels\\VysledkySouteziViewModel.cs",
-              "RelativeDocumentMoniker": "SportovniKlub\\ViewModels\\VysledkySouteziViewModel.cs",
-              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\ViewModels\\VysledkySouteziViewModel.cs",
-              "RelativeToolTip": "SportovniKlub\\ViewModels\\VysledkySouteziViewModel.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAMwCwAAAARAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "MessageService.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\MessageService.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\MessageService.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\MessageService.cs",
+              "RelativeToolTip": "SportovniKlub\\MessageService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-09T15:48:07.402Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "VysledkyZapasuViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\ViewModels\\VysledkyZapasuViewModel.cs",
-              "RelativeDocumentMoniker": "SportovniKlub\\ViewModels\\VysledkyZapasuViewModel.cs",
-              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\ViewModels\\VysledkyZapasuViewModel.cs",
-              "RelativeToolTip": "SportovniKlub\\ViewModels\\VysledkyZapasuViewModel.cs",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAswF8AAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-09T17:09:14.82Z",
+              "WhenOpened": "2026-12-11T20:21:03.021Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "VysledkySouteziWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Views\\VysledkySouteziWindow.xaml",
-              "RelativeDocumentMoniker": "SportovniKlub\\Views\\VysledkySouteziWindow.xaml",
-              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Views\\VysledkySouteziWindow.xaml",
-              "RelativeToolTip": "SportovniKlub\\Views\\VysledkySouteziWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-01-09T17:07:48.54Z",
+              "Title": "ClubController.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub.Web\\Controllers\\ClubController.cs",
+              "RelativeDocumentMoniker": "SportovniKlub.Web\\Controllers\\ClubController.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub.Web\\Controllers\\ClubController.cs",
+              "RelativeToolTip": "SportovniKlub.Web\\Controllers\\ClubController.cs",
+              "ViewState": "AgIAAEMGAAAAAAAAAADwv2MAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T19:23:52.888Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AddOrEditVysledekSouteziViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\ViewModels\\AddViewModel\\AddOrEditVysledekSouteziViewModel.cs",
-              "RelativeDocumentMoniker": "SportovniKlub\\ViewModels\\AddViewModel\\AddOrEditVysledekSouteziViewModel.cs",
-              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\ViewModels\\AddViewModel\\AddOrEditVysledekSouteziViewModel.cs",
-              "RelativeToolTip": "SportovniKlub\\ViewModels\\AddViewModel\\AddOrEditVysledekSouteziViewModel.cs",
-              "ViewState": "AgIAAC4AAAAAAAAAAAAkwD4AAAApAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "DatabaseConfig.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub.Web\\Infrastructure\\DatabaseConfig.cs",
+              "RelativeDocumentMoniker": "SportovniKlub.Web\\Infrastructure\\DatabaseConfig.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub.Web\\Infrastructure\\DatabaseConfig.cs",
+              "RelativeToolTip": "SportovniKlub.Web\\Infrastructure\\DatabaseConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-09T16:18:05.818Z",
+              "WhenOpened": "2026-12-09T07:28:37.131Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "INavigationService.cs",
-              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Interfaces\\Services\\INavigationService.cs",
-              "RelativeDocumentMoniker": "SportovniKlub\\Interfaces\\Services\\INavigationService.cs",
-              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Interfaces\\Services\\INavigationService.cs",
-              "RelativeToolTip": "SportovniKlub\\Interfaces\\Services\\INavigationService.cs",
-              "ViewState": "AgIAADUAAAAAAAAAAAAQwD0AAAA2AAAAAAAAAA==",
+              "DocumentIndex": 8,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\App.xaml.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\App.xaml.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\App.xaml.cs",
+              "RelativeToolTip": "SportovniKlub\\App.xaml.cs",
+              "ViewState": "AgIAALoAAAAAAAAAAAAgwBcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-09T16:32:17.284Z",
+              "WhenOpened": "2026-12-08T20:47:09.036Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "OracleUnitOfWork.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\OracleUnitOfWork.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\OracleUnitOfWork.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\OracleUnitOfWork.cs",
+              "RelativeToolTip": "SportovniKlub\\OracleUnitOfWork.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAmwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T20:46:24.119Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SportovniDisciplinyRepository.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Repositories\\SportovniDisciplinyRepository.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\Repositories\\SportovniDisciplinyRepository.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Repositories\\SportovniDisciplinyRepository.cs",
+              "RelativeToolTip": "SportovniKlub\\Repositories\\SportovniDisciplinyRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T20:45:28.69Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "OracleDatabase.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\OracleDatabase.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\OracleDatabase.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\OracleDatabase.cs",
+              "RelativeToolTip": "SportovniKlub\\OracleDatabase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T20:44:42.386Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "NavigationService.cs",
-              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\NavigationService.cs",
-              "RelativeDocumentMoniker": "SportovniKlub\\NavigationService.cs",
-              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\NavigationService.cs",
-              "RelativeToolTip": "SportovniKlub\\NavigationService.cs",
-              "ViewState": "AgIAAJ8CAAAAAAAAAAAkwK0CAAAwAAAAAAAAAA==",
+              "Title": "SportovniKlub.Web.csproj",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub.Web\\SportovniKlub.Web.csproj",
+              "RelativeDocumentMoniker": "SportovniKlub.Web\\SportovniKlub.Web.csproj",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub.Web\\SportovniKlub.Web.csproj",
+              "RelativeToolTip": "SportovniKlub.Web\\SportovniKlub.Web.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-09T07:25:44.616Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ClenoveKlubuRepository.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Repositories\\ClenoveKlubuRepository.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\Repositories\\ClenoveKlubuRepository.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Repositories\\ClenoveKlubuRepository.cs",
+              "RelativeToolTip": "SportovniKlub\\Repositories\\ClenoveKlubuRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJQAAABaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-09T15:48:23.698Z",
+              "WhenOpened": "2026-12-08T19:43:43.643Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CenyRepository.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Repositories\\CenyRepository.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\Repositories\\CenyRepository.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\Repositories\\CenyRepository.cs",
+              "RelativeToolTip": "SportovniKlub\\Repositories\\CenyRepository.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAAADEAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T19:43:25.71Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PasswordHasher.cs",
+              "DocumentMoniker": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\PasswordHasher.cs",
+              "RelativeDocumentMoniker": "SportovniKlub\\PasswordHasher.cs",
+              "ToolTip": "C:\\Users\\lori8\\source\\repos\\SportovniKlub\\SportovniKlub\\PasswordHasher.cs",
+              "RelativeToolTip": "SportovniKlub\\PasswordHasher.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T21:45:49.613Z",
               "EditorCaption": ""
             }
           ]

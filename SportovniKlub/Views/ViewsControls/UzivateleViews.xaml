@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="SportovniKlub.Views.ViewsControls.UzivateleViews"
+<UserControl x:Class="SportovniKlub.Views.ViewsControls.UzivateleViews"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -28,8 +28,12 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Login" Binding="{Binding PrihlasovaciJmeno}" Width="*" />
                 <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="*" />
-                <DataGridTextColumn Header="Osoba ID" Binding="{Binding OsobaId}" Width="*" />
             </DataGrid.Columns>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Emulovat uživatele" Command="{Binding EmulateUserCommand}"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
         </DataGrid>
 
         <StackPanel Grid.Row="1"
@@ -151,6 +155,46 @@
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter Property="Background" Value="#FF1565C0"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button Content="🎭 Emulovat"
+                Command="{Binding EmulateUserCommand}"
+                Width="140" Height="48"
+                FontSize="14"
+                FontWeight="SemiBold"
+                Foreground="White"
+                Background="#FF607D8B"
+                BorderThickness="0"
+                Cursor="Hand"
+                Margin="5,0">
+                <Button.Effect>
+                    <DropShadowEffect Color="Black" Opacity="0.25" BlurRadius="8"/>
+                </Button.Effect>
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="10"
+                                        Padding="10,5">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Background" Value="#FF607D8B"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF78909C"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF455A64"/>
                             </Trigger>
                         </Style.Triggers>
                     </Style>

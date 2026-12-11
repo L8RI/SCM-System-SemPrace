@@ -1,0 +1,78 @@
+@model CrudFormViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="card" style="max-width: 620px;">
+    <h1>@Model.Title</h1>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert-error">@Model.ErrorMessage</div>
+    }
+
+    <form asp-controller="Club"
+          asp-action="@Model.PostAction"
+          asp-route-section="@Model.SectionKey"
+          asp-route-id="@Model.Id"
+          method="post">
+        @Html.AntiForgeryToken()
+
+        @foreach (var field in Model.Fields)
+        {
+            if (field.InputType == "hidden")
+            {
+                <input type="hidden" name="@field.Name" value="@field.Value" />
+                continue;
+            }
+            <div class="form-group">
+                @if (field.InputType == "checkbox")
+                {
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox"
+                               name="@field.Name"
+                               value="true"
+                               @(field.IsChecked ? "checked" : "") />
+                        <span>@field.Label</span>
+                    </label>
+                }
+                else if (field.InputType == "select")
+                {
+                    <label for="@field.Name">@field.Label</label>
+                    <select id="@field.Name"
+                            name="@field.Name"
+                            class="form-control"
+                            @(field.Required ? "required" : "")>
+                        @foreach (var opt in field.Options)
+                        {
+                            if (opt.Value == field.Value)
+                            {
+                                <option value="@opt.Value" selected>@opt.Text</option>
+                            }
+                            else
+                            {
+                                <option value="@opt.Value">@opt.Text</option>
+                            }
+                        }
+                    </select>
+                }
+                else
+                {
+                    <label for="@field.Name">@field.Label</label>
+                    <input id="@field.Name"
+                           name="@field.Name"
+                           type="@field.InputType"
+                           value="@field.Value"
+                           step="@field.Step"
+                           class="form-control"
+                           @(field.Required ? "required" : "") />
+                }
+            </div>
+        }
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Uložit</button>
+            <a class="btn-cancel" asp-controller="Club" asp-action="@Model.SectionKey">Zrušit</a>
+        </div>
+    </form>
+</div>

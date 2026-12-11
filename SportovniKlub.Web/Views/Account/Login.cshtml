@@ -1,0 +1,31 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Přihlášení";
+}
+
+<div class="auth-card">
+    <h1>Sportovní Klub</h1>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert-error">@Model.ErrorMessage</div>
+    }
+
+    <form asp-action="Login" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label asp-for="Login">Přihlašovací jméno</label>
+            <input asp-for="Login" class="form-control" autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Heslo">Heslo</label>
+            <input asp-for="Heslo" type="password" class="form-control" autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="btn-primary">Přihlásit se</button>
+    </form>
+
+    <a class="auth-link" asp-action="Register">Registrace nového uživatele</a>
+</div>

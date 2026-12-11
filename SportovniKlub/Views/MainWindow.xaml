@@ -1,4 +1,4 @@
-﻿<Window x:Class="SportovniKlub.MainWindow"
+<Window x:Class="SportovniKlub.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:SportovniKlub.ViewModels"
@@ -22,16 +22,36 @@
 
             <DockPanel LastChildFill="True">
 
-                <Button Content="Odhlásit"
-                        Command="{Binding LogoutCommand}"
-                        Background="Transparent"
-                        Foreground="#3F51B5"
-                        BorderThickness="0"
-                        FontSize="16"
-                        Cursor="Hand"
-                        HorizontalAlignment="Center"
-                        DockPanel.Dock="Bottom"
-                        Margin="0,20,0,0"/>
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                    <Button Content="{Binding PrivacyButtonText}"
+                            Command="{Binding TogglePrivacyCommand}"
+                            Background="Transparent"
+                            Foreground="#607D8B"
+                            BorderThickness="0"
+                            FontSize="12"
+                            Cursor="Hand"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,6">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsAdmin}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="Odhlásit"
+                            Command="{Binding LogoutCommand}"
+                            Background="Transparent"
+                            Foreground="#3F51B5"
+                            BorderThickness="0"
+                            FontSize="16"
+                            Cursor="Hand"
+                            HorizontalAlignment="Center"/>
+                </StackPanel>
 
                 <TextBlock Text="Sportovní Klub"
                            FontSize="22"
@@ -89,7 +109,41 @@
         <Border Grid.Column="1"
                 Background="#FFF6F6F6"
                 Padding="20">
-            <ContentControl Content="{Binding CurrentView}" />
+            <DockPanel LastChildFill="True">
+                <Border DockPanel.Dock="Top"
+                        Background="#EEF2FF"
+                        BorderBrush="#C7D2FE"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="10"
+                        Margin="0,0,0,12">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsEmulating}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right"
+                                Content="Ukončit emulaci"
+                                Command="{Binding StopEmulationCommand}"
+                                Background="#F44336"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Padding="12,5"
+                                Cursor="Hand"/>
+                        <TextBlock Text="{Binding EmulationInfo}"
+                                   VerticalAlignment="Center"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1E293B"/>
+                    </DockPanel>
+                </Border>
+                <ContentControl Content="{Binding CurrentView}" />
+            </DockPanel>
         </Border>
 
     </Grid>

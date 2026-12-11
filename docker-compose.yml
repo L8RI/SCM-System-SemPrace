@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------------------
+# Spuštění aplikace: docker compose up --build
+#
+# POZOR: databáze NENÍ součástí compose. Aplikace se připojuje do vašeho
+# uživatelského schématu na školním serveru Oracle, který je dostupný
+# POUZE z univerzitní sítě (mimo fakultu je nutná VPN).
+# ---------------------------------------------------------------------------
+services:
+  app:
+    build: .
+    container_name: bdas2-app
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT:-1521}
+      DB_SERVICE: ${DB_SERVICE}
+      APP_ENV: ${APP_ENV:-development}
+    restart: unless-stopped

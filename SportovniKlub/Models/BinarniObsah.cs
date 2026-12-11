@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,8 +18,10 @@ namespace SportovniKlub.Models
         public DateTime? DatumModifikace { get; set; }
 
         public string? VytvorilUzivatel { get; set; }
-        public int? ModifikovalUzivatel { get; set; }
+        public string? ModifikovalUzivatel { get; set; }
 
         public string OperacePosledni { get; set; }
+        public string? AutorRole { get; set; }
+        public string? AutorCeleJmeno { get; set; }
     }
 }

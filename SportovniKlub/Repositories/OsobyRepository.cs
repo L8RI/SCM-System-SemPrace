@@ -1,4 +1,4 @@
-﻿using Oracle.ManagedDataAccess.Client;
+using Oracle.ManagedDataAccess.Client;
 using SportovniKlub.Interfaces;
 using SportovniKlub.Models;
 using System.Collections.Generic;
@@ -20,7 +20,7 @@ namespace SportovniKlub.Repositories
         {
             var osoby = new List<Osoba>();
             using var command = (OracleCommand)_uow.Connection.CreateCommand();
-            command.CommandText = "SELECT * FROM OSOBY";
+            command.CommandText = "SELECT * FROM OSOBY WHERE AKTIVNI = 1";
             using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
             while (await reader.ReadAsync().ConfigureAwait(false))
             {

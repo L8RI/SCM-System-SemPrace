@@ -1,0 +1,103 @@
+@inject ISessionService SessionService
+@{
+    var currentUser = SessionService.CurrentUser;
+    var menuItems = new List<SidebarMenuItem>();
+
+    if (currentUser != null)
+    {
+        var allButtons = new[]
+        {
+            new SidebarMenuItem { Name = "Zápasy", Action = "Zapasy", Icon = "/images/ball.png", Background = "#E91E63", AllowedRoles = new[] { Role.ADMIN, Role.NEOVERENY } },
+            new SidebarMenuItem { Name = (currentUser.Role == Role.ADMIN || currentUser.Role == Role.NEOVERENY) ? "Týmy" : "Můj tým", Action = "Tymy", Icon = "/images/multiple-persons.png", Background = "#FF9800", AllowedRoles = new[] { Role.ADMIN, Role.CLEN_KLUBU, Role.TRENER } },
+            new SidebarMenuItem { Name = "Sponzoři", Action = "Sponzori", Icon = "/images/multiple-persons.png", Background = "#795548", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = currentUser.Role == Role.ADMIN ? "Tréninky" : "Moje tréninky", Action = "Treninky", Icon = "/images/shoe-icon.png", Background = "#3F51B5", AllowedRoles = new[] { Role.ADMIN, Role.CLEN_KLUBU, Role.TRENER } },
+            new SidebarMenuItem { Name = "Soutěže", Action = "Souteze", Icon = "/images/ball.png", Background = "#9C27B0", AllowedRoles = new[] { Role.ADMIN, Role.NEOVERENY } },
+            new SidebarMenuItem { Name = "Osoby", Action = "Osoby", Icon = "/images/multiple-persons.png", Background = "#FF5722", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = "Typy", Action = "TypyTreninku", Icon = "/images/shoe-icon.png", Background = "#2196F3", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = "Ceny", Action = "Ceny", Icon = "/images/trophy.png", Background = "#FFC107", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = "Discipliny", Action = "Discipliny", Icon = "/images/ball.png", Background = "#F44336", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = "Trenéři", Action = "Treneri", Icon = "/images/single-person.png", Background = "#009688", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = "Členové", Action = "ClenoveKlubu", Icon = "/images/single-person.png", Background = "#009688", AllowedRoles = new[] { Role.ADMIN, Role.NEOVERENY } },
+            new SidebarMenuItem { Name = "Uživatelé", Action = "Uzivatele", Icon = "/images/single-person.png", Background = "#009688", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = "Soubory", Action = "BinarniObsah", Icon = "/images/single-person.png", Background = "#009688", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = "Žebříček & Akce", Action = "Zebrek", Icon = "/images/trophy.png", Background = "#607D8B", AllowedRoles = new[] { Role.ADMIN, Role.TRENER } },
+            new SidebarMenuItem { Name = "Katalog DB", Action = "KatalogDb", Icon = "/images/trophy.png", Background = "#455A64", AllowedRoles = new[] { Role.ADMIN } },
+            new SidebarMenuItem { Name = "Log chyb", Action = "ErrorLog", Icon = "/images/trophy.png", Background = "#D32F2F", AllowedRoles = new[] { Role.ADMIN } }
+        };
+
+        menuItems = allButtons.Where(b => b.AllowedRoles.Contains(currentUser.Role)).ToList();
+    }
+}
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sportovní Klub</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    @if (currentUser == null)
+    {
+        <div class="auth-wrapper">
+            @RenderBody()
+        </div>
+    }
+    else
+    {
+        <div class="app-shell">
+            <aside class="sidebar">
+                <div>
+                    <a class="sidebar-title" asp-controller="Home" asp-action="Index">Sportovní Klub</a>
+                    <nav class="sidebar-menu">
+                        @foreach (var item in menuItems)
+                        {
+                            <a class="menu-btn"
+                               style="background-color: @item.Background;"
+                               asp-controller="@item.Controller"
+                               asp-action="@item.Action">
+                                <img src="@item.Icon" alt="" />
+                                <span>@item.Name</span>
+                            </a>
+                        }
+                    </nav>
+                </div>
+
+                <div class="sidebar-footer">
+                    @if (currentUser.Role == Role.ADMIN)
+                    {
+                        <form asp-controller="Club" asp-action="TogglePrivacy" method="post" style="margin-bottom:8px;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="logout-btn" style="font-size:13px;">
+                                @(SessionService.HidePersonalData ? "Zobrazit osobní údaje" : "Skrýt osobní údaje")
+                            </button>
+                        </form>
+                    }
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="logout-btn">Odhlásit</button>
+                    </form>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                @if (SessionService.IsEmulating)
+                {
+                    <div class="info-box" style="margin-top:0; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                        <span>
+                            <strong>Režim emulace:</strong> Právě jste přepnuti jako uživatel
+                            <strong>@currentUser.PrihlasovaciJmeno</strong> (@currentUser.Role)
+                            (původní admin: @SessionService.OriginalAdminUser?.PrihlasovaciJmeno).
+                        </span>
+                        <form asp-controller="Club" asp-action="StopEmulation" method="post" style="margin:0;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn-delete">Ukončit emulaci</button>
+                        </form>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    }
+</body>
+</html>

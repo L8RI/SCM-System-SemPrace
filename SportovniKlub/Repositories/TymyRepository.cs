@@ -1,4 +1,4 @@
-﻿using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Office2010.Excel;
 using Oracle.ManagedDataAccess.Client;
 using SportovniKlub.Interfaces;
 using SportovniKlub.Models;
@@ -24,7 +24,7 @@ namespace SportovniKlub.Repositories
             var tymy = new List<Tym>();
 
             using var command = (OracleCommand)_uow.Connection.CreateCommand();
-            command.CommandText = "SELECT * FROM TYMY";
+            command.CommandText = "SELECT * FROM TYMY WHERE AKTIVNI = 1";
 
             using var reader = await command.ExecuteReaderAsync().ConfigureAwait(false);
             while (await reader.ReadAsync().ConfigureAwait(false))
@@ -52,7 +52,7 @@ namespace SportovniKlub.Repositories
             var tymy = new List<Tym>();
 
             using var command = (OracleCommand)_uow.Connection.CreateCommand();
-            command.CommandText = "SELECT * FROM TYMY WHERE TRENER_ID = :id";
+            command.CommandText = "SELECT * FROM TYMY WHERE TRENER_ID = :id AND AKTIVNI = 1";
 
             command.Parameters.Add(new OracleParameter("id", id));
 
@@ -82,7 +82,7 @@ namespace SportovniKlub.Repositories
             var tymy = new List<Tym>();
 
             using var command = (OracleCommand)_uow.Connection.CreateCommand();
-            command.CommandText = "SELECT * FROM TYMY t JOIN CLENOVE_KLUBU ck ON t.TYM_ID = ck.TYM_ID WHERE ck.clen_klubu_id = :id";
+            command.CommandText = "SELECT * FROM TYMY t JOIN CLENOVE_KLUBU ck ON t.TYM_ID = ck.TYM_ID WHERE ck.clen_klubu_id = :id AND t.AKTIVNI = 1";
 
             command.Parameters.Add(new OracleParameter("id", id));
 

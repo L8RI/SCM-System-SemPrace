@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
 using SportovniKlub.ModelsDTO;
@@ -98,10 +98,15 @@ namespace SportovniKlub.ViewModels
 
         public async Task LoadClenoveAsync()
         {
+            var hide = SportovniKlub.Security.PersonalDataMasker.ShouldHide(_sessionsService.CurrentUser, _sessionsService.HidePersonalData);
             var data = await _clenoveService.GetAllClenove();
             Clenove.Clear();
             foreach (var c in data)
+            {
+                if (c.Osoba != null)
+                    c.Osoba.Mail = SportovniKlub.Security.PersonalDataMasker.MaskEmail(c.Osoba.Mail, hide);
                 Clenove.Add(c);
+            }
         }
 
         public async Task LoadClenoveProTrenink()

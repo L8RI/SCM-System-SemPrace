@@ -1,0 +1,112 @@
+@model BinarniObsahPageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var tempError = TempData["ErrorMessage"] as string;
+    var tempSuccess = TempData["SuccessMessage"] as string;
+}
+
+<div class="card">
+    <div class="card-header">
+        <h1>@Model.Title</h1>
+        <a class="btn-secondary" asp-controller="Club" asp-action="ExportHistorie">Export historie změn (XLSX)</a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(tempSuccess))
+    {
+        <div class="alert-success">@tempSuccess</div>
+    }
+
+    @if (!string.IsNullOrEmpty(tempError))
+    {
+        <div class="alert-error">@tempError</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert-error">@Model.ErrorMessage</div>
+    }
+
+    <form class="upload-bar" asp-controller="Club" asp-action="UploadFile" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="file" name="file" required />
+        <button type="submit" class="btn-add">Nahrát soubor</button>
+    </form>
+
+    @if (Model.Files.Count == 0)
+    {
+        <p>Žádné soubory k zobrazení.</p>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Náhled</th>
+                    <th>Název souboru</th>
+                    <th>Přípona</th>
+                    <th>MIME typ</th>
+                    <th>Nahráno</th>
+                    <th>Uživatel</th>
+                    <th>Osoba (OSOBY)</th>
+                    <th>Role (UZIVATELE)</th>
+                    <th>Akce</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var file in Model.Files)
+                {
+                    var isImage = !string.IsNullOrEmpty(file.MimeTyp) && file.MimeTyp.StartsWith("image/", StringComparison.OrdinalIgnoreCase);
+                    <tr>
+                        <td>
+                            @if (isImage)
+                            {
+                                <a asp-controller="Club" asp-action="DownloadFile" asp-route-id="@file.Id" target="_blank">
+                                    <img src="@Url.Action("DownloadFile", "Club", new { id = file.Id })"
+                                         alt="@file.NazevSouboru"
+                                         style="max-height:48px; max-width:80px; border-radius:4px; border:1px solid #ddd;" />
+                                </a>
+                            }
+                            else
+                            {
+                                <span style="color:#888; font-size:12px;">Soubor</span>
+                            }
+                        </td>
+                        <td>@file.NazevSouboru</td>
+                        <td>@file.PriponaSouboru</td>
+                        <td>@file.MimeTyp</td>
+                        <td>@file.DatumNahrani.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@(file.VytvorilUzivatel ?? "-")</td>
+                        <td>@(string.IsNullOrWhiteSpace(file.AutorCeleJmeno) ? "-" : file.AutorCeleJmeno)</td>
+                        <td>@(file.AutorRole ?? "-")</td>
+                        <td>
+                            <div class="actions-cell" style="flex-wrap:wrap;">
+                                <a class="btn-secondary" asp-controller="Club" asp-action="DownloadFile" asp-route-id="@file.Id">Stáhnout</a>
+
+                                <form asp-controller="Club"
+                                      asp-action="UpdateFile"
+                                      asp-route-id="@file.Id"
+                                      method="post"
+                                      enctype="multipart/form-data"
+                                      style="display:inline-flex; gap:4px; align-items:center;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="file" name="file" required style="max-width:160px; font-size:12px;" />
+                                    <button type="submit" class="btn-edit">Nahradit</button>
+                                </form>
+
+                                <form asp-controller="Club"
+                                      asp-action="DeleteFile"
+                                      asp-route-id="@file.Id"
+                                      method="post"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Opravdu chcete smazat tento soubor?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-delete">Smazat</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

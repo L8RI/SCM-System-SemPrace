@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Chyba";
+}
+
+<div class="card">
+    <h1>Chyba aplikace</h1>
+    <div class="alert-error">
+        Došlo k chybě při zpracování požadavku. Pokud se aplikace nemůže připojit k databázi Oracle,
+        zkontrolujte prosím připojení k univerzitní síti (VPN) a nastavení v souboru <code>.env</code>.
+    </div>
+    <a class="btn-secondary" asp-controller="Home" asp-action="Index">Zpět na hlavní stránku</a>
+</div>

@@ -1,0 +1,29 @@
+# Přístupové údaje - NIKDY necommitovat
+.env
+*.env
+!.env.example
+*credentials*
+
+# Závislosti a buildy
+**/bin/
+**/obj/
+bin/
+obj/
+dist/
+build/
+
+# Logy a dočasné soubory
+*.log
+*.tmp
+*~
+logs/
+TEMP/
+
+# OS a IDE
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo

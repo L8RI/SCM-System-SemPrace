@@ -1,0 +1,11 @@
+@model Uzivatel
+@{
+    ViewData["Title"] = "Přehled";
+}
+
+<div class="card">
+    <h1>Vítejte v informačním systému Sportovní Klub</h1>
+    <p>Přihlášený uživatel: <strong>@Model.PrihlasovaciJmeno</strong></p>
+    <p>Role: <strong>@Model.Role</strong></p>
+    <p>Vyberte požadovanou sekci v levém menu.</p>
+</div>

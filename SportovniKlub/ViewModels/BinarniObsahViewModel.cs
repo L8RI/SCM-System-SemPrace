@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
@@ -29,6 +29,7 @@ namespace SportovniKlub.ViewModels
         public BitmapImage ImagePreview { get; set; }
 
         public AsyncRelayCommand UploadCommand { get; }
+        public AsyncRelayCommand UpdateCommand { get; }
         public AsyncRelayCommand LoadCommand { get; }
         public AsyncRelayCommand DeleteCommand { get; }
         public AsyncRelayCommand ExportExcelCommand { get; }
@@ -47,6 +48,7 @@ namespace SportovniKlub.ViewModels
             _sessionService = sessionService; 
 
             UploadCommand = new AsyncRelayCommand(Upload);
+            UpdateCommand = new AsyncRelayCommand(Update);
             LoadCommand = new AsyncRelayCommand(Load);
             DeleteCommand = new AsyncRelayCommand(Delete);
             ExportExcelCommand = new AsyncRelayCommand(ExportExcel);
@@ -74,6 +76,17 @@ namespace SportovniKlub.ViewModels
             if (dialog.ShowDialog() == true)
             {
                 await _binarniService.UploadFileAsync(dialog.FileName, _sessionService.CurrentUser.PrihlasovaciJmeno);
+                await LoadList();
+            }
+        }
+
+        private async Task Update()
+        {
+            if (VybranySoubor == null) return;
+            var dialog = new OpenFileDialog();
+            if (dialog.ShowDialog() == true)
+            {
+                await _binarniService.UpdateFileAsync(VybranySoubor.Id, dialog.FileName, _sessionService.CurrentUser.PrihlasovaciJmeno);
                 await LoadList();
             }
         }

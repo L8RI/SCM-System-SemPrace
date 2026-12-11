@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using Oracle.ManagedDataAccess.Client;
 using SportovniKlub.Interfaces.Services;
 using SportovniKlub.ModelsDTO;
@@ -16,7 +16,8 @@ namespace SportovniKlub.ViewModels
         public ObservableCollection<TrenerDTO> Treneri { get; set; }
         private ITreneriService _treneriService { get; set; }
         private INavigationService _navigationService { get; set; }
-        private IMessageService _messageService { get; set; }   
+        private IMessageService _messageService { get; set; }
+        private readonly ISessionService _sessionService;
         public IAsyncRelayCommand DeleteTrenerCommand { get; set; }
         public IAsyncRelayCommand ShowAddTrenerWindowCommand { get; set; }
         public IAsyncRelayCommand ShowEditTrenerWindowCommand { get; set; }
@@ -24,11 +25,12 @@ namespace SportovniKlub.ViewModels
         public TrenerDTO VybranyTrener { get; set; }
         #endregion
 
-        public TreneriViewModel(ITreneriService treneriService, INavigationService navigationService, IMessageService messageService)
+        public TreneriViewModel(ITreneriService treneriService, INavigationService navigationService, IMessageService messageService, ISessionService sessionService)
         {
             _treneriService = treneriService;
             _navigationService = navigationService;
             _messageService = messageService;
+            _sessionService = sessionService;
 
             Treneri = new ObservableCollection<TrenerDTO>();
 
@@ -61,10 +63,13 @@ namespace SportovniKlub.ViewModels
 
         public async Task LoadTreneriAsync()
         {
+            var hide = SportovniKlub.Security.PersonalDataMasker.ShouldHide(_sessionService.CurrentUser, _sessionService.HidePersonalData);
             var data = await _treneriService.GetAllTreneri();
             Treneri.Clear();
             foreach (var item in data)
             {
+                if (item.Osoba != null)
+                    item.Osoba.Mail = SportovniKlub.Security.PersonalDataMasker.MaskEmail(item.Osoba.Mail, hide);
                 Treneri.Add(item);
             }
         }

@@ -1,6 +1,5 @@
-﻿using SportovniKlub.Models;
+using SportovniKlub.Models;
 using SportovniKlub.ModelsDTO;
-using SportovniKlub.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;

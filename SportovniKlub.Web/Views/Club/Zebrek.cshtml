@@ -1,0 +1,211 @@
+@model ZebrekPageViewModel
+@inject ISessionService SessionService
+@{
+    ViewData["Title"] = "Žebříček & Akce";
+    var role = SessionService.CurrentUser?.Role;
+    var isAdmin = role == Role.ADMIN;
+    var isTrainerOrAdmin = role == Role.ADMIN || role == Role.TRENER;
+}
+
+<div class="card">
+    <div class="card-header">
+        <h1>Žebříček aktivity členů (V_ZEBREK_CLENU)</h1>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert-success">@Model.SuccessMessage</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert-error">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Zebrek.Count == 0 && string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p>Žádné záznamy v žebříčku.</p>
+    }
+    else if (Model.Zebrek.Count > 0)
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Pořadí</th>
+                    <th>Člen klubu</th>
+                    <th>Tým</th>
+                    <th>Disciplína</th>
+                    <th>Body</th>
+                    <th>Počet tréninků</th>
+                    <th>Detail (Funkce)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Zebrek)
+                {
+                    <tr>
+                        <td><strong>@item.Poradi.</strong></td>
+                        <td>@item.CeleJmeno</td>
+                        <td>@item.NazevTymu</td>
+                        <td>@item.Disciplina</td>
+                        <td>@item.AktualniBody</td>
+                        <td>@item.PocetTreninku</td>
+                        <td>
+                            <a class="btn-edit" asp-controller="Club" asp-action="Zebrek" asp-route-clenId="@item.ClenKlubuId">Aktivita &amp; Doporučení</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    @if (Model.SelectedClenId.HasValue)
+    {
+        <div class="info-box">
+            <h3 style="margin-top:0;">Detail člena: @Model.SelectedClenName</h3>
+            <p><strong>Souhrn aktivity (FN_SOUHRN_AKTIVITY_CLENA):</strong> @Model.SouhrnAktivity</p>
+
+            <strong>Doporučené nadcházející tréninky (FN_DOPORUCENE_TRENINKY):</strong>
+            @if (Model.DoporuceneTreninky.Count == 0)
+            {
+                <p style="margin-bottom:0;">Žádné doporučené nadcházející tréninky pro tohoto člena.</p>
+            }
+            else
+            {
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Typ tréninku</th>
+                            <th>Disciplína</th>
+                            <th>Trenér</th>
+                            <th>Zkušenost trenéra</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var tr in Model.DoporuceneTreninky)
+                        {
+                            <tr>
+                                <td>@tr.Datum.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>@tr.TypTreninku</td>
+                                <td>@tr.Disciplina</td>
+                                <td>@tr.Trener</td>
+                                <td>@tr.ZkusenostTrenera let</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    }
+
+    @if (isTrainerOrAdmin)
+    {
+        <h2 style="margin-top:28px;">Uložené procedury (DB5)</h2>
+        <div class="proc-grid">
+            @if (isAdmin)
+            {
+                <div class="proc-card">
+                    <h3>Přepočet bonusů za období</h3>
+                    <form asp-controller="Club" asp-action="RunPrepocetBonusu" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="form-group">
+                            <label>Datum od</label>
+                            <input type="date" name="datumOd" class="form-control" value="@DateTime.Today.AddMonths(-1).ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Datum do</label>
+                            <input type="date" name="datumDo" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Min. počet tréninků</label>
+                            <input type="number" name="minTreninku" class="form-control" value="2" min="1" required />
+                        </div>
+                        <button type="submit" class="btn-primary">Přepočítat bonusy</button>
+                    </form>
+                </div>
+
+                <div class="proc-card">
+                    <h3>Přestup hráče do týmu</h3>
+                    <form asp-controller="Club" asp-action="RunPrestupHrace" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="form-group">
+                            <label>Člen klubu</label>
+                            <select name="clenId" class="form-control" required>
+                                @foreach (var c in Model.Clenove)
+                                {
+                                    <option value="@c.Id">@c.Osoba?.Jmeno @c.Osoba?.Prijmeni (@(c.TymName ?? "Bez týmu"))</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nový tým</label>
+                            <select name="novyTymId" class="form-control" required>
+                                @foreach (var t in Model.Tymy)
+                                {
+                                    <option value="@t.TymID">@t.NazevTymu (@t.SportovniDisciplinaNazev)</option>
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Provést přestup</button>
+                    </form>
+                </div>
+
+                <div class="proc-card">
+                    <h3>Generovat rozpis zápasů</h3>
+                    <form asp-controller="Club" asp-action="RunGenerovatRozpis" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="form-group">
+                            <label>Soutěž</label>
+                            <select name="soutezId" class="form-control" required>
+                                @foreach (var s in Model.Souteze)
+                                {
+                                    <option value="@s.Id">@s.Nazev (@s.SportovniDisciplinaNazev)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>První datum</label>
+                            <input type="date" name="prvniDatum" class="form-control" value="@DateTime.Today.AddDays(7).ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Interval (dny)</label>
+                            <input type="number" name="intervalDny" class="form-control" value="7" min="1" required />
+                        </div>
+                        <button type="submit" class="btn-primary">Vygenerovat rozpis</button>
+                    </form>
+                </div>
+            }
+
+            <div class="proc-card">
+                <h3>Hromadná registrace týmu na trénink</h3>
+                <form asp-controller="Club" asp-action="RunHromadnaRegistrace" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="form-group">
+                        <label>Trénink</label>
+                        <select name="treninkId" class="form-control" required>
+                            @foreach (var tr in Model.Treninky)
+                            {
+                                <option value="@tr.TreninkID">@tr.Datum.ToString("dd.MM.yyyy HH:mm") - @tr.TypTreninkuNazev (@tr.Disciplina)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tým</label>
+                        <select name="tymId" class="form-control" required>
+                            @foreach (var t in Model.Tymy)
+                            {
+                                <option value="@t.TymID">@t.NazevTymu (@t.SportovniDisciplinaNazev)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Výchozí body</label>
+                        <input type="number" name="vychoziBody" class="form-control" value="10" min="0" required />
+                    </div>
+                    <button type="submit" class="btn-primary">Přihlásit celý tým</button>
+                </form>
+            </div>
+        </div>
+    }
+</div>

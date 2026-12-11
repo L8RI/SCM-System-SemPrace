@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.0" />
+  </ItemGroup>
+
+  <!-- Reuse shared domain, data access, and business logic from the existing SportovniKlub project -->
+  <ItemGroup>
+    <Compile Include="..\SportovniKlub\Enums\**\*.cs" LinkBase="Shared\Enums" />
+    <Compile Include="..\SportovniKlub\Models\**\*.cs" LinkBase="Shared\Models" />
+    <Compile Include="..\SportovniKlub\ModelsDTO\**\*.cs" LinkBase="Shared\ModelsDTO" />
+    <Compile Include="..\SportovniKlub\Interfaces\IDatabase.cs" Link="Shared\Interfaces\IDatabase.cs" />
+    <Compile Include="..\SportovniKlub\Interfaces\IUnitOfWork.cs" Link="Shared\Interfaces\IUnitOfWork.cs" />
+    <Compile Include="..\SportovniKlub\Interfaces\Mappers\**\*.cs" LinkBase="Shared\Interfaces\Mappers" />
+    <Compile Include="..\SportovniKlub\Interfaces\Services\**\*.cs" Exclude="..\SportovniKlub\Interfaces\Services\INavigationService.cs" LinkBase="Shared\Interfaces\Services" />
+    <Compile Include="..\SportovniKlub\Mappers\**\*.cs" LinkBase="Shared\Mappers" />
+    <Compile Include="..\SportovniKlub\Repositories\**\*.cs" LinkBase="Shared\Repositories" />
+    <Compile Include="..\SportovniKlub\Services\**\*.cs" Exclude="..\SportovniKlub\Services\SessionService.cs" LinkBase="Shared\Services" />
+    <Compile Include="..\SportovniKlub\OracleUnitOfWork.cs" Link="Shared\OracleUnitOfWork.cs" />
+    <Compile Include="..\SportovniKlub\PasswordHasher.cs" Link="Shared\PasswordHasher.cs" />
+    <Compile Include="..\SportovniKlub\PersonalDataMasker.cs" Link="Shared\PersonalDataMasker.cs" />
+    <Compile Include="..\SportovniKlub\EnvConnectionStringBuilder.cs" Link="Shared\EnvConnectionStringBuilder.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using SportovniKlub.Interfaces.Services;
 using SportovniKlub.ModelsDTO;
 using System;
@@ -14,6 +14,7 @@ namespace SportovniKlub.ViewModels
         public ObservableCollection<OsobaDTO> Osoby { get; set; }
         private IOsobyService _osobyService { get; set; }
         private INavigationService _navigationService { get; set; }
+        private readonly ISessionService _sessionService;
         public IAsyncRelayCommand DeleteOsobaCommand { get; set; }
         public IAsyncRelayCommand ShowAddOsobaWindowCommand { get; set; }
         public IAsyncRelayCommand ShowEditOsobaWindowCommand { get; set; }
@@ -21,10 +22,11 @@ namespace SportovniKlub.ViewModels
         public OsobaDTO VybranaOsoba { get; set; }
         #endregion
 
-        public OsobyViewModel(IOsobyService osobyService, INavigationService navigationService)
+        public OsobyViewModel(IOsobyService osobyService, INavigationService navigationService, ISessionService sessionService)
         {
             _osobyService = osobyService;
             _navigationService = navigationService;
+            _sessionService = sessionService;
 
             Osoby = new ObservableCollection<OsobaDTO>();
 
@@ -57,10 +59,12 @@ namespace SportovniKlub.ViewModels
 
         public async Task LoadOsobyAsync()
         {
+            var hide = SportovniKlub.Security.PersonalDataMasker.ShouldHide(_sessionService.CurrentUser, _sessionService.HidePersonalData);
             var data = await _osobyService.GetAllOsoby();
             Osoby.Clear();
             foreach (var osoba in data)
             {
+                osoba.Mail = SportovniKlub.Security.PersonalDataMasker.MaskEmail(osoba.Mail, hide);
                 Osoby.Add(osoba);
             }
         }

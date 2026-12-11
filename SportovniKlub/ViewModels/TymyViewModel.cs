@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
 using SportovniKlub.ModelsDTO;
@@ -23,24 +23,27 @@ namespace SportovniKlub.ViewModels
         private ISessionService _sessionService { get; set; }
         private IMessageService _messageService { get; set; }
         private INavigationService _navigationService { get; set; }
+        private readonly IAnalytikaService _analytikaService;
         public IAsyncRelayCommand DeleteTymCommand { get; set; }
         public IAsyncRelayCommand ShowAddTymyWindowCommand { get; set; }
         public IAsyncRelayCommand ShowAddClenaKlubuDoTymuWindowCommand { get; set; }
         public IAsyncRelayCommand ShowEditTymyWindowCommand { get; set; }
         public IAsyncRelayCommand ShowClenoveKlubuVTymu { get; }
         public IAsyncRelayCommand ShowZapasyTymu { get; }
+        public IAsyncRelayCommand ShowUspesnostTymuCommand { get; }
         public RelayCommand CloseWindowCommand { get; }
         public TymDTO VybranyTym { get; set; }
 
         #endregion
 
         public TymyViewModel(ITymyService tymyService, INavigationService navigationService, 
-            ISessionService sessionService, IMessageService messageService)
+            ISessionService sessionService, IMessageService messageService, IAnalytikaService analytikaService)
         {
             _tymyService = tymyService;
             _navigationService = navigationService;
             _sessionService = sessionService;
             _messageService = messageService;
+            _analytikaService = analytikaService;
 
             Tymy = new ObservableCollection<TymDTO>();
 
@@ -107,6 +110,13 @@ namespace SportovniKlub.ViewModels
             {
                 if (VybranyTym == null) { return; }
                 await _navigationService.ShowZapasyTymuWindow(VybranyTym.TymID);
+            });
+
+            ShowUspesnostTymuCommand = new AsyncRelayCommand(async () =>
+            {
+                if (VybranyTym == null) { return; }
+                var uspesnost = await _analytikaService.GetUspesnostTymuAsync(VybranyTym.TymID);
+                _messageService.ShowMessage($"Úspěšnost týmu {VybranyTym.NazevTymu}: {uspesnost:N2} %");
             });
 
             CloseWindowCommand = new RelayCommand(_ =>

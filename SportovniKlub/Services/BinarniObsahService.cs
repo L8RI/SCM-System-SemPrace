@@ -1,4 +1,4 @@
-﻿using SportovniKlub.Interfaces;
+using SportovniKlub.Interfaces;
 using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
 using SportovniKlub.Repositories;
@@ -38,6 +38,26 @@ namespace SportovniKlub.Services
                 };
 
                 await _repo.AddAsync(soubor);
+            });
+        }
+
+        public async Task UpdateFileAsync(int id, string filePath, string uzivatel)
+        {
+            await _uow.Execute(async () =>
+            {
+                byte[] data = await File.ReadAllBytesAsync(filePath);
+
+                var soubor = new BinarniObsah
+                {
+                    Id = id,
+                    NazevSouboru = Path.GetFileName(filePath),
+                    PriponaSouboru = Path.GetExtension(filePath),
+                    MimeTyp = GetMimeType(filePath),
+                    Obsah = data,
+                    ModifikovalUzivatel = uzivatel
+                };
+
+                await _repo.UpdateAsync(soubor);
             });
         }
 

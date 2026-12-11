@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+*.md
+dokumentace/
+prilohy/
+TEMP/
+bdas2_git/
+**/bin/
+**/obj/
+.vs/
+logs/
+*.user
+*.suo

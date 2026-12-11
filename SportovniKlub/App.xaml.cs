@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
+using SportovniKlub.Configuration;
 using SportovniKlub.Interfaces;
 using SportovniKlub.Interfaces.Mappers;
 using SportovniKlub.Interfaces.Services;
@@ -20,17 +21,28 @@ namespace SportovniKlub
     /// </summary>
     public partial class App : Application
     {
-        string connectionString = ConfigurationManager.ConnectionStrings["OracleConnectionString"].ConnectionString;
-
         public static IServiceProvider ServiceProvider { get; private set; }
 
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
+            string connectionString;
+            try
+            {
+                connectionString = EnvConnectionStringBuilder.BuildConnectionString();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Chyba konfigurace", MessageBoxButton.OK, MessageBoxImage.Error);
+                Shutdown();
+                return;
+            }
+
             var services = new ServiceCollection();
 
             services.AddSingleton<ISessionService, SessionService>();
+            services.AddSingleton<IAppErrorLogger, FileAppErrorLogger>();
 
             services.AddScoped<IUnitOfWork>(provider =>
             {
@@ -58,6 +70,7 @@ namespace SportovniKlub
             services.AddScoped<UzivateleRepository>();
             services.AddScoped<BinarniObsahRepository>();
             services.AddScoped<HistorieZmenRepository>();
+            services.AddScoped<AnalytikaRepository>();
 
             #endregion
 
@@ -82,6 +95,7 @@ namespace SportovniKlub
             services.AddScoped<IVysledkySouteziService, VysledkySouteziService>();
             services.AddScoped<IBinarniObsahService, BinarniObsahService>();
             services.AddScoped<IHistorieZmenService, HistorieZmenService>();
+            services.AddScoped<IAnalytikaService, AnalytikaService>();
 
             #endregion
 
@@ -123,6 +137,9 @@ namespace SportovniKlub
             services.AddTransient<BinarniObsahViewModel>();
             services.AddTransient<AddClenaKlubuDoTymuViewModel>();
             services.AddTransient<AddTreninkProClenaKlubuViewModel>();
+            services.AddTransient<ZebrekViewModel>();
+            services.AddTransient<KatalogDbViewModel>();
+            services.AddTransient<ErrorLogViewModel>();
 
             #endregion
 

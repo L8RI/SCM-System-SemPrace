@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Input;
 using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
 using SportovniKlub.Security;
@@ -21,6 +21,7 @@ namespace SportovniKlub.ViewModels
         private IMessageService _messageService;
         private INavigationService _navigationService;
         private ISessionService _sessionService;
+        private readonly IAppErrorLogger _errorLogger;
         public IAsyncRelayCommand ShowMainWindowCommand { get; set; }
         public RelayCommand ShowRegistrationWindowCommand { get; set; }
 
@@ -31,12 +32,13 @@ namespace SportovniKlub.ViewModels
         public string Heslo { get; set; }
 
         public LoginViewModel(IUzivateleService uzivateleService, IMessageService messageService, 
-            INavigationService navigationService, ISessionService sessionService)
+            INavigationService navigationService, ISessionService sessionService, IAppErrorLogger errorLogger)
         {
             _uzivateleService = uzivateleService;
             _messageService = messageService;
             _navigationService = navigationService;
             _sessionService = sessionService;
+            _errorLogger = errorLogger;
             ShowMainWindowCommand = new AsyncRelayCommand(ShowMainWindow);
             ShowRegistrationWindowCommand = new RelayCommand(_ =>
             {
@@ -92,6 +94,7 @@ namespace SportovniKlub.ViewModels
             }
             catch (Exception ex)
             {
+                _errorLogger.LogError(Login, "Přihlášení (WPF)", ex);
                 _messageService.ShowMessage($"Chyba: {ex.Message}");
                 return false;
             }

@@ -1,4 +1,4 @@
-﻿using SportovniKlub.Interfaces.Services;
+using SportovniKlub.Interfaces.Services;
 using SportovniKlub.Models;
 using System;
 using System.Collections.Generic;
@@ -11,5 +11,7 @@ namespace SportovniKlub.Services
     public class SessionService : ISessionService
     {
         public Uzivatel? CurrentUser { get; set; }
+        public Uzivatel? OriginalAdminUser { get; set; }
+        public bool HidePersonalData { get; set; }
     }
 }

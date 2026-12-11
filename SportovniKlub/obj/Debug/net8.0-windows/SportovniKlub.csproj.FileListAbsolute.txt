@@ -140,3 +140,9 @@ C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows
 C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\AddClenaKlubuDoTymuWindow.g.cs
 C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\AddTreninkProClenaKlubuWindow.g.cs
 C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\AddTreninkProClenaKlubuWindow.baml
+C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\ViewsControls\ZebrekViews.baml
+C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\ViewsControls\ZebrekViews.g.cs
+C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\ViewsControls\KatalogDbViews.baml
+C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\ViewsControls\KatalogDbViews.g.cs
+C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\ViewsControls\ErrorLogViews.baml
+C:\Users\lori8\source\repos\SportovniKlub\SportovniKlub\obj\Debug\net8.0-windows\Views\ViewsControls\ErrorLogViews.g.cs

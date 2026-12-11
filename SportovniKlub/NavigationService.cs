@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Oracle.ManagedDataAccess.Client;
 using SportovniKlub.Enums;
 using SportovniKlub.Interfaces;
@@ -32,6 +32,56 @@ namespace SportovniKlub
         {
             _serviceProvider = serviceProvider;
             _messageService = messageService;
+        }
+
+        public Task<UserControl> ShowErrorLogWindow()
+        {
+            var scope = App.ServiceProvider.CreateScope();
+            var viewModel = scope.ServiceProvider.GetRequiredService<ErrorLogViewModel>();
+            return Task.FromResult<UserControl>(new ErrorLogViews
+            {
+                DataContext = viewModel
+            });
+        }
+
+        public async Task<UserControl> ShowKatalogDbWindow()
+        {
+            try
+            {
+                var scope = App.ServiceProvider.CreateScope();
+                var viewModel = scope.ServiceProvider.GetRequiredService<KatalogDbViewModel>();
+                await viewModel.LoadAsync();
+
+                return new KatalogDbViews
+                {
+                    DataContext = viewModel
+                };
+            }
+            catch (Exception ex)
+            {
+                _messageService.ShowMessage(ex.Message);
+            }
+            return null;
+        }
+
+        public async Task<UserControl> ShowZebrekWindow()
+        {
+            try
+            {
+                var scope = App.ServiceProvider.CreateScope();
+                var viewModel = scope.ServiceProvider.GetRequiredService<ZebrekViewModel>();
+                await viewModel.LoadAsync();
+
+                return new ZebrekViews
+                {
+                    DataContext = viewModel
+                };
+            }
+            catch (Exception ex)
+            {
+                _messageService.ShowMessage(ex.Message);
+            }
+            return null;
         }
 
         public async Task<UserControl> ShowBinarniObsahWindow()

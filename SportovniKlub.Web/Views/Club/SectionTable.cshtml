@@ -1,0 +1,124 @@
+@model SectionTableViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var tempSuccess = TempData["SuccessMessage"] as string;
+    var tempError = TempData["ErrorMessage"] as string;
+    var hasRowMenu = Model.Rows.Any(r => r.ContextActions.Count > 0);
+    var showActionsCol = Model.CanModify || hasRowMenu;
+}
+
+<div class="card">
+    <div class="card-header">
+        <h1>@Model.Title</h1>
+        @if (Model.CanModify && !string.IsNullOrEmpty(Model.SectionKey))
+        {
+            <a class="btn-add" asp-controller="Club" asp-action="Create" asp-route-section="@Model.SectionKey">+ Přidat</a>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(tempSuccess))
+    {
+        <div class="alert-success">@tempSuccess</div>
+    }
+
+    @if (!string.IsNullOrEmpty(tempError))
+    {
+        <div class="alert-error">@tempError</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert-error">@Model.ErrorMessage</div>
+    }
+    else if (Model.Rows.Count == 0)
+    {
+        <p>Žádné záznamy k zobrazení.</p>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    @foreach (var col in Model.Columns)
+                    {
+                        <th>@col</th>
+                    }
+                    @if (showActionsCol)
+                    {
+                        <th>Akce</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        @foreach (var cell in row.Cells)
+                        {
+                            <td>@cell</td>
+                        }
+                        @if (showActionsCol)
+                        {
+                            <td>
+                                <div class="actions-cell">
+                                    @if (Model.CanModify)
+                                    {
+                                        <a class="btn-edit"
+                                           asp-controller="Club"
+                                           asp-action="Edit"
+                                           asp-route-section="@Model.SectionKey"
+                                           asp-route-id="@row.Id">Upravit</a>
+
+                                        <form asp-controller="Club"
+                                              asp-action="Delete"
+                                              asp-route-section="@Model.SectionKey"
+                                              asp-route-id="@row.Id"
+                                              method="post"
+                                              style="display:inline;"
+                                              onsubmit="return confirm('Opravdu chcete smazat tento záznam?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-delete">Smazat</button>
+                                        </form>
+                                    }
+
+                                    @if (row.ContextActions.Count > 0)
+                                    {
+                                        <div class="kebab-wrapper">
+                                            <button type="button" class="kebab-btn" title="Další možnosti" onclick="toggleKebabMenu(this, event)">&#8942;</button>
+                                            <div class="kebab-menu">
+                                                @foreach (var act in row.ContextActions)
+                                                {
+                                                    <a href="@act.Url">@act.Label</a>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<script>
+    function toggleKebabMenu(btn, e) {
+        e.stopPropagation();
+        var menu = btn.nextElementSibling;
+        var isOpen = menu.classList.contains('open');
+        document.querySelectorAll('.kebab-menu.open').forEach(function (m) {
+            m.classList.remove('open');
+        });
+        if (!isOpen) {
+            menu.classList.add('open');
+        }
+    }
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.kebab-menu.open').forEach(function (m) {
+            m.classList.remove('open');
+        });
+    });
+</script>
